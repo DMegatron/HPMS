@@ -1,0 +1,44 @@
+
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hpms-app
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=hpms
+      - DB_USERNAME=hpms_user
+      - DB_PASSWORD=hpms_password
+    depends_on:
+      - mysql
+    networks:
+      - laravel-hpms-network
+    volumes:
+      - .:/var/www/html
+
+  mysql:
+    image: mysql:8.0
+    container_name: hpms-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: hpms
+      MYSQL_USER: hpms_user
+      MYSQL_PASSWORD: hpms_password
+    volumes:
+      - hpms_db_data:/var/lib/mysql
+    networks:
+      - laravel-hpms-network
+
+networks:
+  laravel-hpms-network:
+    driver: bridge
+
+volumes:
+  hpms_db_data:
+    driver: local
