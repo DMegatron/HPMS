@@ -92,7 +92,7 @@
                     <div x-show="open" @click.away="open = false" x-transition class="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
                         <div class="px-4 py-2 border-b border-gray-100">
                             <div class="text-sm font-medium text-gray-900">{{ auth()->user()->name }}</div>
-                            <div class="text-xs text-gray-500">{{ auth()->user()->email }}</div>
+                            <div class="text-xs text-gray-500 break-all">{{ auth()->user()->email }}</div>
                         </div>
                         <a href="{{ route('profile.edit') }}" class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-200">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
