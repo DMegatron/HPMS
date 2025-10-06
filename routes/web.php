@@ -1,23 +1,40 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GatePassController;
+use App\Http\Controllers\LeavePassController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Public landing
+Route::get('/', [DashboardController::class, 'welcome'])->name('home');
+
+// Dashboard (authenticated)
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+// Gate pass routes
+Route::get('/gatePass', [GatePassController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('gatePass');
+Route::post('/gatePass', [GatePassController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('gatePass.store');
+
+// Leave pass page
+Route::get('/leavePass', [LeavePassController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('leavePass');
+
+// Admin routes
+Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [\App\Http\Controllers\AdminController::class, 'index'])->name('dashboard');
+    Route::post('/gate-pass/{id}/approve', [\App\Http\Controllers\AdminController::class, 'approveGatePass'])->name('gatepass.approve');
+    Route::post('/gate-pass/{id}/reject', [\App\Http\Controllers\AdminController::class, 'rejectGatePass'])->name('gatepass.reject');
+    Route::post('/leave-pass/{id}/approve', [\App\Http\Controllers\AdminController::class, 'approveLeavePass'])->name('leavepass.approve');
+    Route::post('/leave-pass/{id}/reject', [\App\Http\Controllers\AdminController::class, 'rejectLeavePass'])->name('leavepass.reject');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::get('/gatePass', function () {
-    return view('user.gatePass');
-})->middleware(['auth', 'verified'])->name('gatePass');
-
-Route::get('/leavePass', function () {
-    return view('user.leavePass');
-})->middleware(['auth', 'verified'])->name('leavePass');
 
 
 Route::middleware('auth')->group(function () {

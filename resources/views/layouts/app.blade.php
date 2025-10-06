@@ -62,13 +62,13 @@
             <div class="min-h-screen flex">
                 <!-- Left Side - Form -->
                 <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
-                    <div class="mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-5xl">
+                    <div class="mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-xl xl:max-w-2xl 2xl:max-w-3xl">
                         @yield('content')
                     </div>
                 </div>
                 
                 <!-- Right Side - Hero -->
-                <div class="hidden lg:block relative w-0 flex-1">
+                <div class="hidden md:block relative w-0 flex-1">
                     <div class="absolute inset-0 gradient-bg hero-image">
                         <div class="absolute inset-0 bg-gradient-to-br from-blue-900/50 to-purple-900/50"></div>
                         <div class="relative h-full flex items-center justify-center text-white">
