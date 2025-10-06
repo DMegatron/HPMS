@@ -2,15 +2,46 @@
 <div class="w-full space-y-4 lg:space-y-6 pt-6">
     <!-- Welcome Section -->
     <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-lg text-white p-4 lg:p-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="flex-1">
                 <h1 class="text-xl lg:text-2xl xl:text-3xl font-bold">Welcome back, {{ auth()->user()->name }}!</h1>
                 <p class="text-blue-100 mt-1 text-sm lg:text-base">Manage your hostel passes and track your requests</p>
+                <div class="mt-3 flex flex-wrap gap-4 text-xs lg:text-sm text-blue-200">
+                    @if(auth()->user()->student_id)
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.829 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"></path>
+                            </svg>
+                            ID: {{ auth()->user()->student_id }}
+                        </span>
+                    @endif
+                    @if(auth()->user()->course && auth()->user()->year)
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                            {{ auth()->user()->course }} - {{ auth()->user()->year }}
+                        </span>
+                    @endif
+                    @if(auth()->user()->hostel_room_no)
+                        <span class="flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            Room: {{ auth()->user()->hostel_room_no }}
+                        </span>
+                    @endif
+                </div>
             </div>
-            <div class="sm:block">
-                <div class="text-left sm:text-right">
-                    <p class="text-xs lg:text-sm text-blue-100">Student ID</p>
-                    <p class="text-sm lg:text-lg font-semibold break-all sm:break-normal">{{ auth()->user()->email }}</p>
+            <div class="lg:block">
+                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 lg:p-4">
+                    <div class="text-left lg:text-right">
+                        <p class="text-xs text-blue-200 mb-1">Student Details</p>
+                        <p class="text-sm lg:text-base font-semibold">{{ auth()->user()->student_id ?? 'Not Set' }}</p>
+                        @if(auth()->user()->department)
+                            <p class="text-xs text-blue-200 mt-1">{{ auth()->user()->department }}</p>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
@@ -164,8 +195,39 @@
                 <h2 class="text-base lg:text-lg font-semibold text-gray-900">Current Status</h2>
             </div>
             <div class="p-4 lg:p-6">
+                <!-- Student Information -->
+                <div class="mb-6 border-b border-gray-200 pb-4">
+                    <h3 class="text-sm font-medium text-gray-700 mb-3">Student Information</h3>
+                    <div class="space-y-2 text-xs lg:text-sm">
+                        @if(auth()->user()->student_id)
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Student ID:</span>
+                                <span class="font-medium">{{ auth()->user()->student_id }}</span>
+                            </div>
+                        @endif
+                        @if(auth()->user()->hostel_room_no)
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Room Number:</span>
+                                <span class="font-medium">{{ auth()->user()->hostel_room_no }}</span>
+                            </div>
+                        @endif
+                        @if(auth()->user()->course && auth()->user()->year)
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Course:</span>
+                                <span class="font-medium">{{ auth()->user()->course }} - {{ auth()->user()->year }}</span>
+                            </div>
+                        @endif
+                        @if(auth()->user()->department)
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Department:</span>
+                                <span class="font-medium text-xs">{{ auth()->user()->department }}</span>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
                 <!-- Hostel Status -->
-                <div class="mb-6 border-b-4 border-gray-200 pb-4">
+                <div class="mb-6 border-b border-gray-200 pb-4">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-sm font-medium text-gray-700">Hostel Status</span>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
@@ -174,6 +236,33 @@
                         </span>
                     </div>
                 </div>
+
+                <!-- Guardian Information -->
+                @if(auth()->user()->guardian_name)
+                <div class="mb-6 border-b border-gray-200 pb-4">
+                    <h3 class="text-sm font-medium text-gray-700 mb-3">Emergency Contact</h3>
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <div class="space-y-1 text-xs lg:text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Name:</span>
+                                <span class="font-medium">{{ auth()->user()->guardian_name }}</span>
+                            </div>
+                            @if(auth()->user()->guardian_relation)
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Relation:</span>
+                                    <span class="font-medium capitalize">{{ auth()->user()->guardian_relation }}</span>
+                                </div>
+                            @endif
+                            @if(auth()->user()->guardian_contact_no)
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Contact:</span>
+                                    <span class="font-medium">{{ auth()->user()->guardian_contact_no }}</span>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+                @endif
 
                 <!-- Active Passes -->
                 <div class="mb-6">

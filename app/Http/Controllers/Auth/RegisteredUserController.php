@@ -45,6 +45,14 @@ class RegisteredUserController extends Controller
                 },
             ],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'student_id' => ['required', 'string', 'max:50', 'unique:users,student_id'],
+            'hostel_room_no' => ['required', 'string', 'max:50'],
+            'course' => ['required', 'string', 'max:100'],
+            'year' => ['required', 'in:1st Year,2nd Year,3rd Year,4th Year'],
+            'department' => ['required', 'string', 'max:100'],
+            'guardian_name' => ['required', 'string', 'max:255'],
+            'guardian_contact_no' => ['required', 'string', 'max:20', 'regex:/^[\+]?[0-9\s\-\(\)]+$/'],
+            'guardian_relation' => ['required', 'in:father,mother,guardian,other'],
         ]);
 
         $user = User::create([
@@ -52,6 +60,14 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => User::determineRoleFromEmail($request->email),
+            'student_id' => $request->student_id,
+            'hostel_room_no' => $request->hostel_room_no,
+            'course' => $request->course,
+            'year' => $request->year,
+            'department' => $request->department,
+            'guardian_name' => $request->guardian_name,
+            'guardian_contact_no' => $request->guardian_contact_no,
+            'guardian_relation' => $request->guardian_relation,
         ]);
 
         event(new Registered($user));

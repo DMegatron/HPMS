@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -22,6 +23,15 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'uuid',
+        'hostel_room_no',
+        'guardian_name',
+        'guardian_contact_no',
+        'guardian_relation',
+        'student_id',
+        'course',
+        'year',
+        'department',
     ];
 
     /**
@@ -45,6 +55,20 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Boot the model and add model events
+     */
+    protected static function boot()
+    {
+        parent::boot();
+        
+        static::creating(function ($user) {
+            if (empty($user->uuid)) {
+                $user->uuid = (string) Str::uuid();
+            }
+        });
     }
 
     /**
@@ -112,5 +136,64 @@ class User extends Authenticatable
             ->where('status', 'approved')
             ->whereBetween('from_datetime', [$startOfWeekend, $endOfWeekend])
             ->exists();
+    }
+
+    /**
+     * Get the user's full student information
+     */
+    public function getStudentInfoAttribute(): string
+    {
+        return "{$this->student_id} - {$this->course} {$this->year}";
+    }
+
+    /**
+     * Get the user's guardian information formatted
+     */
+    public function getGuardianInfoAttribute(): string
+    {
+        return "{$this->guardian_name} ({$this->guardian_relation}) - {$this->guardian_contact_no}";
+    }
+
+    /**
+     * Get the user's hostel information
+     */
+    public function getHostelInfoAttribute(): string
+    {
+        return "Room {$this->hostel_room_no}";
+    }
+
+    /**
+     * Check if the user profile is complete
+     */
+    public function isProfileComplete(): bool
+    {
+        $requiredFields = [
+            'student_id', 'hostel_room_no', 'course', 'year', 
+            'department', 'guardian_name', 'guardian_contact_no', 'guardian_relation'
+        ];
+
+        foreach ($requiredFields as $field) {
+            if (empty($this->$field)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Scope to find users by hostel room
+     */
+    public function scopeByHostelRoom($query, $roomNumber)
+    {
+        return $query->where('hostel_room_no', $roomNumber);
+    }
+
+    /**
+     * Scope to find users by course and year
+     */
+    public function scopeByCourseAndYear($query, $course, $year)
+    {
+        return $query->where('course', $course)->where('year', $year);
     }
 }

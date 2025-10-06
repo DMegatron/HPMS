@@ -61,8 +61,8 @@
             <!-- Auth Layout (Login/Register) -->
             <div class="min-h-screen flex">
                 <!-- Left Side - Form -->
-                <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-20 xl:px-24">
-                    <div class="mx-auto w-full max-w-sm lg:w-96">
+                <div class="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+                    <div class="mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-4xl 2xl:max-w-5xl">
                         @yield('content')
                     </div>
                 </div>
