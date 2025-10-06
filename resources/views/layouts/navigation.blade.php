@@ -16,7 +16,7 @@
             <div class="hidden md:flex items-center space-x-4 lg:space-x-6 xl:space-x-8 flex-1 justify-center max-w-4xl">
                 @auth
                     <!-- Authenticated Navigation -->
-                    <a href="{{ route('dashboard') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-indigo-50 {{ request()->routeIs('dashboard') ? 'text-indigo-600 font-semibold bg-indigo-50' : '' }}">
+                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard') : route('dashboard') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-indigo-50 {{ (auth()->user()->isAdmin() && request()->routeIs('admin.dashboard')) || (!auth()->user()->isAdmin() && request()->routeIs('dashboard')) ? 'text-indigo-600 font-semibold bg-indigo-50' : '' }}">
                         <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6a2 2 0 01-2 2H10a2 2 0 01-2-2V5z"></path>
@@ -24,25 +24,27 @@
                         <span>Dashboard</span>
                     </a>
                     
-                    <!-- Pass Applications Quick Links -->
-                    <a href="{{ route('gatePass') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-blue-50 {{ request()->routeIs('gatePass') ? 'text-indigo-600 font-semibold bg-blue-50' : '' }}">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                        </svg>
-                        <span class="hidden lg:inline">Gate Pass</span>
-                        <span class="lg:hidden">Gate</span>
-                    </a>
-                    
-                    <a href="{{ route('leavePass') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-purple-50 {{ request()->routeIs('leavePass') ? 'text-indigo-600 font-semibold bg-purple-50' : '' }}">
-                        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                        </svg>
-                        <span class="hidden lg:inline">Leave Pass</span>
-                        <span class="lg:hidden">Leave</span>
-                    </a>
+                    <!-- Pass Applications Quick Links (Only for students) -->
+                    @if(!auth()->user()->isAdmin())
+                        <a href="{{ route('gatePass') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-blue-50 {{ request()->routeIs('gatePass') ? 'text-indigo-600 font-semibold bg-blue-50' : '' }}">
+                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span class="hidden lg:inline">Gate Pass</span>
+                            <span class="lg:hidden">Gate</span>
+                        </a>
+                        
+                        <a href="{{ route('leavePass') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-purple-50 {{ request()->routeIs('leavePass') ? 'text-indigo-600 font-semibold bg-purple-50' : '' }}">
+                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
+                            </svg>
+                            <span class="hidden lg:inline">Leave Pass</span>
+                            <span class="lg:hidden">Leave</span>
+                        </a>
+                    @endif
                     
                     @if(auth()->user()->isAdmin())
-                        <a href="{{ route('admin.panel') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-red-50 {{ request()->routeIs('admin.panel') ? 'text-indigo-600 font-semibold bg-red-50' : '' }}">
+                        <a href="{{ route('admin.dashboard') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-red-50 {{ request()->routeIs('admin.dashboard') ? 'text-indigo-600 font-semibold bg-red-50' : '' }}">
                             <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                             </svg>

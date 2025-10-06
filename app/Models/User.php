@@ -92,7 +92,11 @@ class User extends Authenticatable
      */
     public static function determineRoleFromEmail(string $email): string
     {
-        if ($email === 'warden.boyshostel@adamasuniversity.ac.in') {
+        if (in_array($email, [
+            'wardenboyshostel@adamasuniversity.ac.in',
+            'warden.boyshostel@adamasuniversity.ac.in',
+            'admin@adamasuniversity.ac.in'
+        ])) {
             return 'admin';
         }
         return 'user';
@@ -104,7 +108,11 @@ class User extends Authenticatable
     public static function isAllowedDomain(string $email): bool
     {
         $domain = substr(strrchr($email, "@"), 1);
-        $allowedDomains = ['stu.adamasuniversity.ac.in', 'riceindia.org'];
+        $allowedDomains = [
+            'stu.adamasuniversity.ac.in', 
+            'adamasuniversity.ac.in',
+            'riceindia.org'
+        ];
         return in_array($domain, $allowedDomains);
     }
 
