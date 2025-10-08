@@ -6,11 +6,22 @@ use Illuminate\Http\Request;
 
 class LeavePassController extends Controller
 {
-    /**
-     * Display the leave pass page for users.
-     */
-    public function index(Request $request)
+    public function index()
     {
         return view('user.leavePass');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'exit_date' => 'required|date',
+            'entry_date' => 'required|date|after:exit_date',
+            'place' => 'required|string|max:255',
+            'reason' => 'required|string|min:10',
+            'permission' => 'required|in:Coordinator,HOD',
+        ]);
+
+        // Just a dummy success response for now
+        return back()->with('success', 'Leave pass request submitted successfully!');
     }
 }
