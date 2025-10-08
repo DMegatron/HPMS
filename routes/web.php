@@ -27,6 +27,10 @@ Route::get('/leavePass', [LeavePassController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('leavePass');
 
+    Route::post('/leavePass', [LeavePassController::class, 'store'])
+    ->middleware(['auth', 'verified'])
+    ->name('leavePass.store');
+
 // Admin routes
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [\App\Http\Controllers\AdminController::class, 'index'])->name('dashboard');
