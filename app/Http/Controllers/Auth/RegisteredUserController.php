@@ -29,9 +29,7 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $isAdmin = $request->boolean('is_admin') || User::determineRoleFromEmail($request->email ?? '') === 'admin';
-        
-        // Base validation rules
+        // All registrations are student accounts
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => [
@@ -48,45 +46,37 @@ class RegisteredUserController extends Controller
                 },
             ],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            // Student-specific validation rules
+            'student_id' => ['required', 'string', 'max:50', 'unique:users,student_id'],
+            'hostel_name' => ['required', 'string', 'in:Boys Hostel,Old Girls Hostel,New Girls Hostel'],
+            'hostel_room_no' => ['required', 'string', 'max:50'],
+            'course' => ['nullable', 'string', 'max:100'],
+            'year' => ['nullable', 'integer', 'in:1,2,3,4,5'],
+            'department' => ['nullable', 'string', 'max:100'],
+            'guardian_name' => ['nullable', 'string', 'max:255'],
+            'guardian_contact_no' => ['nullable', 'string', 'max:20', 'regex:/^[\+]?[0-9\s\-\(\)]+$/'],
+            'guardian_relation' => ['nullable', 'string', 'max:100'],
         ];
-
-        // Add student-specific validation rules only if not admin
-        if (!$isAdmin) {
-            $rules = array_merge($rules, [
-                'student_id' => ['required', 'string', 'max:50', 'unique:users,student_id'],
-                'hostel_room_no' => ['required', 'string', 'max:50'],
-                'course' => ['nullable', 'string', 'max:100'],
-                'year' => ['nullable', 'in:1st Year,2nd Year,3rd Year,4th Year'],
-                'department' => ['nullable', 'string', 'max:100'],
-                'guardian_name' => ['nullable', 'string', 'max:255'],
-                'guardian_contact_no' => ['nullable', 'string', 'max:20', 'regex:/^[\+]?[0-9\s\-\(\)]+$/'],
-                'guardian_relation' => ['nullable', 'in:father,mother,guardian,other'],
-            ]);
-        }
 
         $request->validate($rules);
 
-        // Base user data
+        // Create student user data
         $userData = [
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => User::determineRoleFromEmail($request->email),
+            'role' => 'user', // All registrations are students
+            'is_admin' => false, // All registrations are students
+            'student_id' => $request->student_id,
+            'hostel_name' => $request->hostel_name,
+            'hostel_room_no' => $request->hostel_room_no,
+            'course' => $request->course,
+            'year' => $request->year,
+            'department' => $request->department,
+            'guardian_name' => $request->guardian_name,
+            'guardian_contact_no' => $request->guardian_contact_no,
+            'guardian_relation' => $request->guardian_relation,
         ];
-
-        // Add student-specific data only if not admin and fields are provided
-        if (!$isAdmin) {
-            $userData = array_merge($userData, [
-                'student_id' => $request->student_id,
-                'hostel_room_no' => $request->hostel_room_no,
-                'course' => $request->course,
-                'year' => $request->year,
-                'department' => $request->department,
-                'guardian_name' => $request->guardian_name,
-                'guardian_contact_no' => $request->guardian_contact_no,
-                'guardian_relation' => $request->guardian_relation,
-            ]);
-        }
 
         $user = User::create($userData);
 

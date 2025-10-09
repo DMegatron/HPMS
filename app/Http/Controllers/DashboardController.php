@@ -24,7 +24,7 @@ class DashboardController extends Controller
         $user = $request->user();
         
         // Check if user is admin and redirect to admin dashboard
-        if ($user->role === 'admin') {
+        if ($user->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
         

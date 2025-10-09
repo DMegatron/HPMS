@@ -14,6 +14,20 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Indicates if the model's ID is auto-incrementing.
+     *
+     * @var bool
+     */
+    public $incrementing = false;
+
+    /**
+     * The data type of the primary key ID.
+     *
+     * @var string
+     */
+    protected $keyType = 'string';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -23,7 +37,8 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'uuid',
+        'is_admin',
+        'hostel_name',
         'hostel_room_no',
         'guardian_name',
         'guardian_contact_no',
@@ -54,6 +69,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -65,8 +81,8 @@ class User extends Authenticatable
         parent::boot();
         
         static::creating(function ($user) {
-            if (empty($user->uuid)) {
-                $user->uuid = (string) Str::uuid();
+            if (empty($user->id)) {
+                $user->id = (string) Str::uuid();
             }
         });
     }
@@ -76,7 +92,7 @@ class User extends Authenticatable
      */
     public function isAdmin(): bool
     {
-        return $this->role === 'admin';
+        return (bool) $this->is_admin;
     }
 
     /**
@@ -87,20 +103,7 @@ class User extends Authenticatable
         return $this->role === 'user';
     }
 
-    /**
-     * Determine the role based on email address.
-     */
-    public static function determineRoleFromEmail(string $email): string
-    {
-        if (in_array($email, [
-            'wardenboyshostel@adamasuniversity.ac.in',
-            'warden.boyshostel@adamasuniversity.ac.in',
-            'admin@adamasuniversity.ac.in'
-        ])) {
-            return 'admin';
-        }
-        return 'user';
-    }
+
 
     /**
      * Check if email domain is allowed.
