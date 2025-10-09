@@ -10,12 +10,21 @@ use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
-    public function index(Request $request)
+    /**
+     * Check if the current user is an admin, abort if not
+     */
+    private function ensureUserIsAdmin(Request $request)
     {
         $user = $request->user();
         if (!$user || !$user->isAdmin()) {
-            abort(403);
+            abort(403, 'Access denied. Admin privileges required.');
         }
+        return $user;
+    }
+
+    public function index(Request $request)
+    {
+        $user = $this->ensureUserIsAdmin($request);
 
         // Get statistics
         $totalStudents = User::where('role', 'user')->count();
@@ -69,10 +78,7 @@ class AdminController extends Controller
     
     public function approveGatePass(Request $request, $id)
     {
-        $user = $request->user();
-        if (!$user || !$user->isAdmin()) {
-            abort(403);
-        }
+        $user = $this->ensureUserIsAdmin($request);
         
         $gatePass = GatePass::findOrFail($id);
         $gatePass->update([
@@ -86,10 +92,7 @@ class AdminController extends Controller
     
     public function rejectGatePass(Request $request, $id)
     {
-        $user = $request->user();
-        if (!$user || !$user->isAdmin()) {
-            abort(403);
-        }
+        $user = $this->ensureUserIsAdmin($request);
         
         $gatePass = GatePass::findOrFail($id);
         $gatePass->update([
@@ -103,10 +106,7 @@ class AdminController extends Controller
     
     public function approveLeavePass(Request $request, $id)
     {
-        $user = $request->user();
-        if (!$user || !$user->isAdmin()) {
-            abort(403);
-        }
+        $user = $this->ensureUserIsAdmin($request);
         
         $leavePass = LeavePass::findOrFail($id);
         $leavePass->update([
@@ -120,10 +120,7 @@ class AdminController extends Controller
     
     public function rejectLeavePass(Request $request, $id)
     {
-        $user = $request->user();
-        if (!$user || !$user->isAdmin()) {
-            abort(403);
-        }
+        $user = $this->ensureUserIsAdmin($request);
         
         $leavePass = LeavePass::findOrFail($id);
         $leavePass->update([

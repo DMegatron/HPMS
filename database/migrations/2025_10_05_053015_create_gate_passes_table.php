@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('gate_passes', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->uuid('user_id');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('purpose'); // Reason for going out
             $table->datetime('from_datetime'); // Start time
             $table->datetime('to_datetime'); // End time
