@@ -160,9 +160,9 @@
         </div>
 
         <!-- Enhanced Main Content Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8" style="min-height: calc(100vh - 300px);">
             <!-- Recent Gate Pass Applications -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
                 <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 border-b border-gray-100">
                     <h3 class="text-lg font-bold text-gray-900 flex items-center">
                         <div class="bg-blue-100 p-2 rounded-lg mr-3">
@@ -174,7 +174,7 @@
                         <span class="ml-auto bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-1 rounded-full">{{ $recentGatePasses->count() }}</span>
                     </h3>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex-1 overflow-y-auto">
                     @if($recentGatePasses->count() > 0)
                         <div class="space-y-3">
                             @foreach($recentGatePasses->take(5) as $gatePass)
@@ -244,7 +244,7 @@
             </div>
 
             <!-- Recent Leave Pass Applications -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden flex flex-col">
                 <div class="bg-gradient-to-r from-purple-50 to-violet-50 p-6 border-b border-gray-100">
                     <h3 class="text-lg font-bold text-gray-900 flex items-center">
                         <div class="bg-purple-100 p-2 rounded-lg mr-3">
@@ -256,7 +256,7 @@
                         <span class="ml-auto bg-purple-100 text-purple-800 text-xs font-medium px-2.5 py-1 rounded-full">{{ $recentLeavePasses->count() }}</span>
                     </h3>
                 </div>
-                <div class="p-6">
+                <div class="p-6 flex-1 overflow-y-auto">
                     @if($recentLeavePasses->count() > 0)
                         <div class="space-y-3">
                             @foreach($recentLeavePasses->take(5) as $leavePass)
@@ -328,69 +328,6 @@
                         </div>
                     @endif
                 </div>
-            </div>
-        </div>
-
-        <!-- Enhanced Quick Actions -->
-        <div class="mt-8 bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
-            <div class="bg-gradient-to-r from-indigo-50 to-blue-50 p-6 border-b border-gray-100">
-                <h3 class="text-lg font-bold text-gray-900 flex items-center">
-                    <div class="bg-indigo-100 p-2 rounded-lg mr-3">
-                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                        </svg>
-                    </div>
-                    Quick Actions
-                    <span class="ml-auto bg-indigo-100 text-indigo-800 text-xs font-medium px-2.5 py-1 rounded-full">3</span>
-                </h3>
-            </div>
-            <div class="p-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <a href="{{ route('admin.dashboard') }}" class="group border border-gray-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-md transition-all duration-200 bg-gradient-to-br hover:from-blue-50 hover:to-blue-100">
-                        <div class="flex items-center">
-                            <div class="bg-blue-100 group-hover:bg-blue-200 p-3 rounded-xl mr-4 transition-colors">
-                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v6a2 2 0 002 2h2m2 0h6a2 2 0 002-2V7a2 2 0 00-2-2h-6m2 0V3a2 2 0 00-2-2H9a2 2 0 00-2 2v2z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 group-hover:text-blue-800 transition-colors">View All Applications</h4>
-                                <p class="text-sm text-gray-600 group-hover:text-blue-600 transition-colors">Review all pending requests</p>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="#" class="group border border-gray-200 rounded-xl p-4 hover:border-green-300 hover:shadow-md transition-all duration-200 bg-gradient-to-br hover:from-green-50 hover:to-green-100">
-                        <div class="flex items-center">
-                            <div class="bg-green-100 group-hover:bg-green-200 p-3 rounded-xl mr-4 transition-colors">
-                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 group-hover:text-green-800 transition-colors">Generate Reports</h4>
-                                <p class="text-sm text-gray-600 group-hover:text-green-600 transition-colors">View analytics and reports</p>
-                            </div>
-                        </div>
-                    </a>
-                    <a href="#" class="group border border-gray-200 rounded-xl p-4 hover:border-purple-300 hover:shadow-md transition-all duration-200 bg-gradient-to-br hover:from-purple-50 hover:to-purple-100">
-                        <div class="flex items-center">
-                            <div class="bg-purple-100 group-hover:bg-purple-200 p-3 rounded-xl mr-4 transition-colors">
-                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-semibold text-gray-900 group-hover:text-purple-800 transition-colors">System Settings</h4>
-                                <p class="text-sm text-gray-600 group-hover:text-purple-600 transition-colors">Configure system preferences</p>
-                            </div>
-                        </div>
-                    </a>
-            </div>
-        </div>
-    </div>
-</div>
-
             </div>
         </div>
     </div>

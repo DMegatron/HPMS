@@ -52,14 +52,12 @@ class DashboardController extends Controller
         
         // Get active passes (approved and within current date range)
         $activeGatePasses = GatePass::where('user_id', $user->id)
-            ->where('status', 'approved')
-            ->where('to_datetime', '>=', now())
+            ->active()
             ->orderBy('from_datetime', 'asc')
             ->get();
             
         $activeLeavePasses = LeavePass::where('user_id', $user->id)
-            ->where('status', 'approved')
-            ->where('to_date', '>=', now()->toDateString())
+            ->active()
             ->orderBy('from_date', 'asc')
             ->get();
         

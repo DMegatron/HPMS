@@ -31,6 +31,13 @@ Route::get('/leavePass', [LeavePassController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('leavePass.store');
 
+// QR Code routes
+Route::middleware(['auth', 'verified'])->prefix('qr')->name('qr.')->group(function () {
+    Route::get('/gate-pass/{id}', [\App\Http\Controllers\QrCodeController::class, 'showGatePass'])->name('gatepass.show');
+    Route::get('/gate-pass/{id}/download', [\App\Http\Controllers\QrCodeController::class, 'downloadGatePass'])->name('gatepass.download');
+    Route::get('/leave-pass/{id}', [\App\Http\Controllers\QrCodeController::class, 'showLeavePass'])->name('leavepass.show');
+});
+
 // Admin routes
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [\App\Http\Controllers\AdminController::class, 'index'])->name('dashboard');

@@ -60,6 +60,23 @@ class GatePassController extends Controller
         $exitTime = new \DateTime($validated['exit_time']);
         $entryTime = new \DateTime($validated['entry_time']);
         
+        // Calculate duration in hours
+        $duration = $exitTime->diff($entryTime);
+        $durationHours = ($duration->days * 24) + $duration->h + ($duration->i / 60);
+        
+        // Determine if it's a weekend (Saturday or Sunday)
+        $dayOfWeek = (int)$exitTime->format('N'); // 1=Monday, 7=Sunday
+        $isWeekend = in_array($dayOfWeek, [6, 7]); // 6=Saturday, 7=Sunday
+        
+        // Determine pass type based on day and duration
+        // Weekend ≤4 hours: standard (warden only)
+        // Weekend >4 hours OR Weekday: special (guardian + warden)
+        if ($isWeekend && $durationHours <= 4) {
+            $passType = 'standard'; // Warden approval only
+        } else {
+            $passType = 'special'; // Guardian + Warden approval required
+        }
+        
         // Check for overlapping passes (no stacking allowed)
         $overlappingPasses = GatePass::where('user_id', $user->id)
             ->whereIn('status', ['pending', 'approved'])
@@ -79,23 +96,6 @@ class GatePassController extends Controller
             ])->withInput();
         }
         
-        // Check if this is an additional pass this week (requires guardian approval)
-        $startOfWeek = now()->startOfWeek();
-        $endOfWeek = now()->endOfWeek();
-        
-        $weeklyGatePassCount = GatePass::where('user_id', $user->id)
-            ->whereBetween('from_datetime', [$startOfWeek, $endOfWeek])
-            ->whereIn('status', ['pending', 'approved'])
-            ->count();
-            
-        $requiresGuardianApproval = $weeklyGatePassCount > 0;
-        
-        $duration = $exitTime->diff($entryTime);
-        $durationHours = ($duration->days * 24) + $duration->h;
-
-        // Pass type logic: special if 4+ hours OR if it's an additional pass this week
-        $passType = ($durationHours >= 4 || $requiresGuardianApproval) ? 'special' : 'standard';
-        
         GatePass::create([
             'user_id' => $user->id,
             'purpose' => $validated['place'] . ' - ' . $validated['reason'],
@@ -109,8 +109,8 @@ class GatePassController extends Controller
         ]);
 
         $message = 'Gate pass request submitted successfully! ';
-        if ($requiresGuardianApproval) {
-            $message .= 'Since this is an additional pass this week, guardian approval will be required.';
+        if ($passType === 'special') {
+            $message .= 'Guardian and warden approval required.';
         } else {
             $message .= 'Awaiting warden approval.';
         }

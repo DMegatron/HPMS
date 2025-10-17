@@ -21,7 +21,7 @@ class LeavePassController extends Controller
             'permission' => 'required|in:Coordinator,HOD',
         ]);
 
-        // Just a dummy success response for now
-        return back()->with('success', 'Leave pass request submitted successfully!');
+        // Redirect to dashboard after successful submission
+        return redirect()->route('dashboard')->with('success', 'Leave pass request submitted successfully!');
     }
 }

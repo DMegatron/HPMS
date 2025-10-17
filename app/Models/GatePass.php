@@ -25,6 +25,7 @@ class GatePass extends Model
         'actual_exit_time',
         'actual_entry_time',
         'is_overdue',
+        'is_expired',
     ];
 
     protected $casts = [
@@ -35,6 +36,7 @@ class GatePass extends Model
         'guardian_approved' => 'boolean',
         'warden_approved' => 'boolean',
         'is_overdue' => 'boolean',
+        'is_expired' => 'boolean',
     ];
 
     // Relationships
@@ -66,10 +68,24 @@ class GatePass extends Model
 
     public function generateQrCode(): void
     {
-        if ($this->isApproved() && !$this->qr_code) {
-            $this->qr_code = 'GP-' . $this->id . '-' . Str::random(10);
+        if ($this->status === 'approved' && !$this->qr_code) {
+            $this->qr_code = 'GP-' . $this->id . '-' . Str::random(16);
             $this->save();
         }
+    }
+
+    public function getQrCodeSvg(): string
+    {
+        $qrService = app(\App\Services\QrCodeService::class);
+        $data = $qrService->generateGatePassData($this);
+        return $qrService->generateSvg($data, 300);
+    }
+
+    public function getQrCodeBase64(): string
+    {
+        $qrService = app(\App\Services\QrCodeService::class);
+        $data = $qrService->generateGatePassData($this);
+        return $qrService->generateBase64Svg($data, 300);
     }
 
     public function isOverdue(): bool
@@ -107,5 +123,28 @@ class GatePass extends Model
     public function scopeOverdue($query)
     {
         return $query->where('is_overdue', true);
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'approved')
+                    ->where('is_expired', false);
+    }
+
+    public function scopeExpired($query)
+    {
+        return $query->where('is_expired', true);
+    }
+
+    protected static function booted()
+    {
+        static::saving(function ($gatePass) {
+            // Auto-expire if student checked in OR past entry time
+            if ($gatePass->status === 'approved') {
+                if ($gatePass->actual_entry_time !== null || $gatePass->to_datetime < now()) {
+                    $gatePass->is_expired = true;
+                }
+            }
+        });
     }
 }

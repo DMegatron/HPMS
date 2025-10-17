@@ -125,24 +125,10 @@
                         </div>
                         <div class="ml-3 lg:ml-4">
                             <h3 class="text-sm lg:text-lg font-medium text-red-600">Apply for Gate Pass</h3>
-                            <p class="text-xs lg:text-sm text-red-600">Complete current pass first</p>
+                            <p class="text-xs lg:text-sm text-red-600">Active pass exists - wait until expiry</p>
                         </div>
                     </div>
                 </div>
-            @elseif($requiresGuardianApproval)
-                <a href="{{ route('gatePass') }}" class="group block p-4 lg:p-6 bg-gradient-to-r from-amber-50 to-amber-100 rounded-lg border border-amber-200 hover:shadow-md transition-all duration-200">
-                    <div class="flex items-center">
-                        <div class="p-2 lg:p-3 rounded-full bg-amber-500 text-white group-hover:bg-amber-600 transition-colors">
-                            <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
-                        </div>
-                        <div class="ml-3 lg:ml-4">
-                            <h3 class="text-sm lg:text-lg font-medium text-gray-900 group-hover:text-amber-700">Apply for Gate Pass</h3>
-                            <p class="text-xs lg:text-sm text-gray-600">Guardian approval required</p>
-                        </div>
-                    </div>
-                </a>
             @else
                 <a href="{{ route('gatePass') }}" class="group block p-4 lg:p-6 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:shadow-md transition-all duration-200">
                     <div class="flex items-center">
@@ -153,7 +139,7 @@
                         </div>
                         <div class="ml-3 lg:ml-4">
                             <h3 class="text-sm lg:text-lg font-medium text-gray-900 group-hover:text-blue-700">Apply for Gate Pass</h3>
-                            <p class="text-xs lg:text-sm text-gray-600">First pass - warden approval only</p>
+                            <p class="text-xs lg:text-sm text-gray-600">Request short-term exit permission</p>
                         </div>
                     </div>
                 </a>
@@ -216,13 +202,20 @@
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between">
                                         <p class="text-sm font-medium text-gray-900">Gate Pass Request</p>
-                                        <span class="px-2 py-1 text-xs font-medium rounded-full 
-                                            @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
-                                            @elseif($pass->status === 'approved') bg-green-100 text-green-800
-                                            @elseif($pass->status === 'rejected') bg-red-100 text-red-800
-                                            @else bg-gray-100 text-gray-800 @endif">
-                                            {{ ucfirst($pass->status) }}
-                                        </span>
+                                        <div class="flex gap-1">
+                                            <span class="px-2 py-1 text-xs font-medium rounded-full 
+                                                @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
+                                                @elseif($pass->status === 'approved') bg-green-100 text-green-800
+                                                @elseif($pass->status === 'rejected') bg-red-100 text-red-800
+                                                @else bg-gray-100 text-gray-800 @endif">
+                                                {{ ucfirst($pass->status) }}
+                                            </span>
+                                            @if($pass->is_expired)
+                                                <span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">
+                                                    Expired
+                                                </span>
+                                            @endif
+                                        </div>
                                     </div>
                                     <p class="text-sm text-gray-600 truncate">{{ Str::limit($pass->purpose, 50) }}</p>
                                     <div class="flex items-center mt-1 text-xs text-gray-500">
@@ -231,6 +224,17 @@
                                         </svg>
                                         {{ $pass->from_datetime->format('M d, Y h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}
                                     </div>
+                                    @if($pass->actual_entry_time)
+                                        <p class="text-xs text-green-600 mt-1">✓ Checked in: {{ $pass->actual_entry_time->format('M d, h:i A') }}</p>
+                                    @endif
+                                    @if($pass->status === 'approved' && $pass->qr_code)
+                                        <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-3 py-1 text-xs font-medium text-blue-700 bg-blue-100 hover:bg-blue-200 rounded-md transition-colors">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                            </svg>
+                                            View QR Code
+                                        </a>
+                                    @endif
                                     <p class="text-xs text-gray-400 mt-1">{{ $pass->created_at->diffForHumans() }}</p>
                                 </div>
                             </div>
@@ -249,13 +253,20 @@
                                 <div class="flex-1 min-w-0">
                                     <div class="flex items-center justify-between">
                                         <p class="text-sm font-medium text-gray-900">Leave Pass Request</p>
-                                        <span class="px-2 py-1 text-xs font-medium rounded-full 
-                                            @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
-                                            @elseif($pass->status === 'approved') bg-green-100 text-green-800
-                                            @elseif($pass->status === 'rejected') bg-red-100 text-red-800
-                                            @else bg-gray-100 text-gray-800 @endif">
-                                            {{ ucfirst($pass->status) }}
-                                        </span>
+                                        <div class="flex gap-1">
+                                            <span class="px-2 py-1 text-xs font-medium rounded-full 
+                                                @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
+                                                @elseif($pass->status === 'approved') bg-green-100 text-green-800
+                                                @elseif($pass->status === 'rejected') bg-red-100 text-red-800
+                                                @else bg-gray-100 text-gray-800 @endif">
+                                                {{ ucfirst($pass->status) }}
+                                            </span>
+                                            @if($pass->is_expired)
+                                                <span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">
+                                                    Expired
+                                                </span>
+                                            @endif
+                                        </div>
                                     </div>
                                     <p class="text-sm text-gray-600 truncate">{{ Str::limit($pass->purpose ?? 'Leave request', 50) }}</p>
                                     <div class="flex items-center mt-1 text-xs text-gray-500">
@@ -264,6 +275,14 @@
                                         </svg>
                                         {{ $pass->from_date->format('M d, Y') }} to {{ $pass->to_date->format('M d, Y') }}
                                     </div>
+                                    @if($pass->status === 'approved' && $pass->qr_code)
+                                        <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-3 py-1 text-xs font-medium text-purple-700 bg-purple-100 hover:bg-purple-200 rounded-md transition-colors">
+                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                            </svg>
+                                            View QR Code
+                                        </a>
+                                    @endif
                                     <p class="text-xs text-gray-400 mt-1">{{ $pass->created_at->diffForHumans() }}</p>
                                 </div>
                             </div>
@@ -382,6 +401,14 @@
                                                 </svg>
                                                 {{ $pass->from_datetime->format('M d, h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}
                                             </div>
+                                            @if($pass->qr_code)
+                                                <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-2 py-1 text-xs font-medium text-blue-700 bg-white hover:bg-blue-50 border border-blue-300 rounded-md transition-colors">
+                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                                    </svg>
+                                                    QR Code
+                                                </a>
+                                            @endif
                                         </div>
                                         @if($pass->pass_type === 'special')
                                             <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full">Extended</span>
@@ -407,6 +434,14 @@
                                                 </svg>
                                                 {{ $pass->from_date->format('M d, Y') }} - {{ $pass->to_date->format('M d, Y') }}
                                             </div>
+                                            @if($pass->qr_code)
+                                                <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-2 py-1 text-xs font-medium text-purple-700 bg-white hover:bg-purple-50 border border-purple-300 rounded-md transition-colors">
+                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                                    </svg>
+                                                    QR Code
+                                                </a>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -415,7 +450,7 @@
                     @else
                         <div class="text-center py-4">
                             <p class="text-sm text-gray-500">No active passes</p>
-                            <p class="text-xs text-gray-400 mt-1">Apply for a gate pass or leave pass to get started</p>
+                            <p class="text-xs text-gray-400 mt-1">Approved passes will appear here until they expire</p>
                         </div>
                     @endif
                 </div>
@@ -430,29 +465,12 @@
                                 </svg>
                             </div>
                             <div class="ml-3">
-                                <h3 class="text-sm font-medium text-red-800">Cannot Apply - Overlapping Pass</h3>
+                                <h3 class="text-sm font-medium text-red-800">Cannot Apply - Active Pass Exists</h3>
                                 <div class="mt-1 text-sm text-red-700">
-                                    <p>Complete your current pass before applying for another one</p>
+                                    <p>Wait until your current pass expires to apply for another</p>
                                     @if($overlappingPasses->first())
-                                        <p class="text-xs mt-1">Current pass ends: <span class="font-medium">{{ $overlappingPasses->first()->to_datetime->format('M d, h:i A') }}</span></p>
+                                        <p class="text-xs mt-1">Current pass expires: <span class="font-medium">{{ $overlappingPasses->first()->to_datetime->format('M d, h:i A') }}</span></p>
                                     @endif
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @elseif($requiresGuardianApproval)
-                    <div class="bg-amber-50 rounded-lg p-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <svg class="h-5 w-5 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
-                            <div class="ml-3">
-                                <h3 class="text-sm font-medium text-amber-800">Additional Pass - Guardian Approval Required</h3>
-                                <div class="mt-1 text-sm text-amber-700">
-                                    <p>You can apply for another gate pass, but it will require guardian approval</p>
-                                    <p class="text-xs mt-1">This week ({{ $startOfWeek->format('M d') }} - {{ $endOfWeek->format('M d') }}): {{ $weeklyGatePasses->count() }} pass(es) already requested</p>
                                 </div>
                             </div>
                         </div>
@@ -468,8 +486,8 @@
                             <div class="ml-3">
                                 <h3 class="text-sm font-medium text-green-800">Gate Pass Available</h3>
                                 <div class="mt-1 text-sm text-green-700">
-                                    <p>You can apply for your first gate pass this week - warden approval only</p>
-                                    <p class="text-xs mt-1">Week: {{ $startOfWeek->format('M d') }} - {{ $endOfWeek->format('M d') }}</p>
+                                    <p>You can apply for a gate pass now</p>
+                                    <p class="text-xs mt-1">Weekend ≤4hrs: warden only • Weekend >4hrs or weekdays: guardian + warden</p>
                                 </div>
                             </div>
                         </div>
@@ -499,11 +517,19 @@
                     <ul class="space-y-2 text-xs lg:text-sm text-gray-600">
                         <li class="flex items-start">
                             <span class="text-green-500 mr-2 text-sm">✓</span>
-                            <span><strong>Standard:</strong> Weekends only, max 4 hours, warden approval</span>
+                            <span><strong>Weekend ≤4hrs:</strong> Warden approval only</span>
                         </li>
                         <li class="flex items-start">
                             <span class="text-orange-500 mr-2 text-sm">!</span>
-                            <span><strong>Special:</strong> Weekdays/longer duration needs guardian + warden approval</span>
+                            <span><strong>Weekend >4hrs:</strong> Guardian + warden approval</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 text-sm">⚠</span>
+                            <span><strong>Weekdays:</strong> Guardian + warden approval required</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 text-sm">ℹ</span>
+                            <span>Approved passes expire automatically after entry time</span>
                         </li>
                     </ul>
                 </div>
@@ -530,6 +556,10 @@
                         <li class="flex items-start">
                             <span class="text-red-500 mr-2 font-bold">3</span>
                             <span><strong>Guardian</strong> consent required last</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2">ℹ</span>
+                            <span>Approved passes expire automatically after return date</span>
                         </li>
                     </ul>
                 </div>

@@ -83,11 +83,15 @@ class AdminController extends Controller
         $gatePass = GatePass::findOrFail($id);
         $gatePass->update([
             'status' => 'approved',
+            'warden_approved' => true,
             'approved_by' => $user->id,
             'approved_at' => now()
         ]);
         
-        return redirect()->back()->with('success', 'Gate pass approved successfully.');
+        // Generate QR code for approved pass
+        $gatePass->generateQrCode();
+        
+        return redirect()->back()->with('success', 'Gate pass approved successfully. QR code generated.');
     }
     
     public function rejectGatePass(Request $request, $id)

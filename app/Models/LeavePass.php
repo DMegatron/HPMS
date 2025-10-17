@@ -27,6 +27,7 @@ class LeavePass extends Model
         'coordinator_name',
         'qr_code',
         'actual_exit_time',
+        'is_expired',
     ];
 
     protected $casts = [
@@ -36,6 +37,7 @@ class LeavePass extends Model
         'coordinator_approved' => 'boolean',
         'warden_approved' => 'boolean',
         'guardian_approved' => 'boolean',
+        'is_expired' => 'boolean',
     ];
 
     // Relationships
@@ -67,6 +69,36 @@ class LeavePass extends Model
             $this->status = 'approved';
             $this->save();
         }
+    }
+
+    /**
+     * Get the QR code as SVG markup
+     */
+    public function getQrCodeSvg(): string
+    {
+        if (!$this->qr_code) {
+            return '';
+        }
+
+        $qrService = app(\App\Services\QrCodeService::class);
+        $data = $qrService->generateLeavePassData($this);
+        
+        return $qrService->generateSvg($data);
+    }
+
+    /**
+     * Get the QR code as base64 encoded SVG
+     */
+    public function getQrCodeBase64(): string
+    {
+        if (!$this->qr_code) {
+            return '';
+        }
+
+        $qrService = app(\App\Services\QrCodeService::class);
+        $data = $qrService->generateLeavePassData($this);
+        
+        return $qrService->generateBase64Svg($data);
     }
 
     public function getDurationDays(): int
@@ -126,5 +158,26 @@ class LeavePass extends Model
     public function scopeAwaitingGuardian($query)
     {
         return $query->where('guardian_approved', false);
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'approved')
+                    ->where('is_expired', false);
+    }
+
+    public function scopeExpired($query)
+    {
+        return $query->where('is_expired', true);
+    }
+
+    protected static function booted()
+    {
+        static::saving(function ($leavePass) {
+            // Auto-expire if past return date and still approved
+            if ($leavePass->status === 'approved' && $leavePass->to_date < now()->toDateString()) {
+                $leavePass->is_expired = true;
+            }
+        });
     }
 }
