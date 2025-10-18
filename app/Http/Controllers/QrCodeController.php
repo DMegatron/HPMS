@@ -71,4 +71,28 @@ class QrCodeController extends Controller
             ->header('Content-Type', 'image/svg+xml')
             ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
     }
+
+    /**
+     * Download QR code as SVG for leave pass
+     */
+    public function downloadLeavePass($id)
+    {
+        $leavePass = LeavePass::with('user')->findOrFail($id);
+        
+        // Check if user owns this pass
+        if (auth()->id() !== $leavePass->user_id && !auth()->user()->isAdmin()) {
+            abort(403, 'Unauthorized');
+        }
+        
+        if ($leavePass->status !== 'approved') {
+            abort(403, 'Pass must be approved to download QR code');
+        }
+        
+        $svg = $leavePass->getQrCodeSvg();
+        $filename = 'leave-pass-' . $leavePass->id . '-' . $leavePass->user->student_id . '.svg';
+        
+        return response($svg)
+            ->header('Content-Type', 'image/svg+xml')
+            ->header('Content-Disposition', 'attachment; filename="' . $filename . '"');
+    }
 }

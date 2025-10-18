@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GatePassController;
 use App\Http\Controllers\LeavePassController;
+use App\Http\Controllers\HistoryController;
 use Illuminate\Support\Facades\Route;
 
 // Public landing
@@ -31,11 +32,17 @@ Route::get('/leavePass', [LeavePassController::class, 'index'])
     ->middleware(['auth', 'verified'])
     ->name('leavePass.store');
 
+// History page
+Route::get('/history', [HistoryController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('history');
+
 // QR Code routes
 Route::middleware(['auth', 'verified'])->prefix('qr')->name('qr.')->group(function () {
     Route::get('/gate-pass/{id}', [\App\Http\Controllers\QrCodeController::class, 'showGatePass'])->name('gatepass.show');
     Route::get('/gate-pass/{id}/download', [\App\Http\Controllers\QrCodeController::class, 'downloadGatePass'])->name('gatepass.download');
     Route::get('/leave-pass/{id}', [\App\Http\Controllers\QrCodeController::class, 'showLeavePass'])->name('leavepass.show');
+    Route::get('/leave-pass/{id}/download', [\App\Http\Controllers\QrCodeController::class, 'downloadLeavePass'])->name('leavepass.download');
 });
 
 // Admin routes

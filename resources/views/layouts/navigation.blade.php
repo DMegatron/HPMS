@@ -35,11 +35,24 @@
                         </a>
                         
                         <a href="{{ route('leavePass') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-purple-50 {{ request()->routeIs('leavePass') ? 'text-indigo-600 font-semibold bg-purple-50' : '' }}">
-                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
+                            <svg class="w-4 h-4 lg:w-5 lg:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Calendar outline -->
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                <!-- Calendar rings -->
+                                <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Paper-plane (leave) symbol centered over calendar -->
+                                <path d="M4.5 12.5l15-5-7 7 2.5 5-4.5-7z" fill="currentColor" stroke="none" opacity="0.95"/>
                             </svg>
                             <span class="hidden lg:inline">Leave Pass</span>
                             <span class="lg:hidden">Leave</span>
+                        </a>
+                        
+                        <a href="{{ route('history') }}" class="flex items-center space-x-1 text-sm lg:text-base text-gray-700 hover:text-indigo-600 transition-colors duration-200 px-3 py-2 rounded-lg hover:bg-gray-50 {{ request()->routeIs('history') ? 'text-indigo-600 font-semibold bg-gray-50' : '' }}">
+                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                            </svg>
+                            <span class="hidden lg:inline">History</span>
+                            <span class="lg:hidden">History</span>
                         </a>
                     @endif
                     
