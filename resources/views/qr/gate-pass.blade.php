@@ -3,52 +3,70 @@
 @section('title', 'Gate Pass QR Code')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 py-12">
-    <div class="max-w-4xl mx-auto px-4">
+<div class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-8 px-4">
+    <div class="max-w-5xl mx-auto">
         <!-- Header -->
-        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-6">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-4">
-                    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-xl">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                        </svg>
+        <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-white/20 p-8 mb-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-2xl blur-lg opacity-60 animate-pulse"></div>
+                        <div class="relative bg-gradient-to-br from-blue-500 to-indigo-600 p-4 rounded-2xl shadow-lg">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                            </svg>
+                        </div>
                     </div>
                     <div>
-                        <h1 class="text-2xl font-bold text-gray-900">Gate Pass QR Code</h1>
-                        <p class="text-gray-600">Present this QR code at the gate</p>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Your Gate Pass</h1>
+                        <p class="text-gray-600 text-sm mt-1">🎫 Show this at the security gate</p>
                     </div>
                 </div>
-                <a href="{{ route('dashboard') }}" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg transition-colors">
-                    Back to Dashboard
+                <a href="{{ route('dashboard') }}" class="group flex items-center gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-6 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
+                    <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Back
                 </a>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <!-- QR Code Display -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
+            <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8">
                 <div class="text-center">
-                    <h2 class="text-lg font-semibold text-gray-900 mb-4">Scan QR Code</h2>
-                    <div class="bg-white p-4 rounded-xl border-4 border-blue-500 inline-block mb-4">
-                        <div class="w-64 h-64 flex items-center justify-center">
-                            {!! $gatePass->getQrCodeSvg() !!}
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-100 to-indigo-100 rounded-full mb-6">
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-blue-500"></span>
+                        </span>
+                        <span class="text-sm font-medium text-blue-900">Ready to Scan</span>
+                    </div>
+                    
+                    <div class="relative inline-block mb-6">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
+                        <div class="relative bg-gradient-to-br from-white to-blue-50 p-6 rounded-3xl shadow-xl border-4 border-blue-500">
+                            <div class="w-64 h-64 flex items-center justify-center">
+                                {!! $gatePass->getQrCodeSvg() !!}
+                            </div>
                         </div>
                     </div>
-                    <div class="space-y-2">
-                        <p class="text-sm text-gray-600">Pass ID: <span class="font-mono font-semibold">{{ $gatePass->qr_code }}</span></p>
-                        <div class="flex justify-center gap-2">
-                            <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                                @if($gatePass->pass_type === 'standard') bg-green-100 text-green-800
-                                @else bg-orange-100 text-orange-800 @endif">
-                                {{ ucfirst($gatePass->pass_type) }} Pass
+                    
+                    <div class="space-y-3 mb-6">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider">Pass ID</p>
+                        <p class="font-mono font-bold text-lg text-gray-800">{{ $gatePass->qr_code }}</p>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <span class="px-4 py-2 text-xs font-bold rounded-full shadow-md
+                                @if($gatePass->pass_type === 'standard') bg-gradient-to-r from-green-400 to-emerald-500 text-white
+                                @else bg-gradient-to-r from-orange-400 to-amber-500 text-white @endif">
+                                ✨ {{ ucfirst($gatePass->pass_type) }} Pass
                             </span>
-                            <span class="px-3 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
-                                Approved
+                            <span class="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-green-400 to-emerald-500 text-white shadow-md">
+                                ✓ Approved
                             </span>
                             @if($gatePass->is_expired)
-                                <span class="px-3 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-800">
-                                    Expired
+                                <span class="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-gray-400 to-gray-500 text-white shadow-md">
+                                    ⏱️ Expired
                                 </span>
                             @endif
                         </div>
@@ -56,10 +74,10 @@
                 </div>
 
                 <!-- Download Button -->
-                <div class="mt-6">
+                <div class="mt-8">
                     <a href="{{ route('qr.gatepass.download', $gatePass->id) }}" 
-                       class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center justify-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                       class="group w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 hover:from-blue-600 hover:via-indigo-600 hover:to-purple-600 text-white px-6 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                         </svg>
                         Download QR Code
@@ -68,73 +86,98 @@
             </div>
 
             <!-- Pass Details -->
-            <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6">
-                <h2 class="text-lg font-semibold text-gray-900 mb-4">Pass Details</h2>
+            <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Pass Details</h2>
+                </div>
                 
                 <div class="space-y-4">
                     <!-- Student Info -->
-                    <div class="bg-blue-50 rounded-xl p-4 border border-blue-100">
-                        <h3 class="text-sm font-semibold text-blue-900 mb-2">Student Information</h3>
-                        <div class="space-y-2 text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Name:</span>
-                                <span class="font-semibold text-gray-900">{{ $gatePass->user->name }}</span>
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-5 border-2 border-blue-200 shadow-md">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">👤</span>
+                            <h3 class="text-sm font-bold text-blue-900 uppercase tracking-wide">Student Info</h3>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-medium">Name</span>
+                                <span class="font-bold text-gray-900">{{ $gatePass->user->name }}</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Student ID:</span>
-                                <span class="font-mono font-semibold text-gray-900">{{ $gatePass->user->student_id ?? 'N/A' }}</span>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-medium">Student ID</span>
+                                <span class="font-mono font-bold text-blue-600">{{ $gatePass->user->student_id ?? 'N/A' }}</span>
                             </div>
                             @if($gatePass->user->hostel_room_no)
-                                <div class="flex justify-between">
-                                    <span class="text-gray-600">Room:</span>
-                                    <span class="font-semibold text-gray-900">{{ $gatePass->user->hostel_room_no }}</span>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 font-medium">Room</span>
+                                    <span class="font-bold text-gray-900">🏠 {{ $gatePass->user->hostel_room_no }}</span>
                                 </div>
                             @endif
                         </div>
                     </div>
 
                     <!-- Pass Timing -->
-                    <div class="bg-green-50 rounded-xl p-4 border border-green-100">
-                        <h3 class="text-sm font-semibold text-green-900 mb-2">Pass Timing</h3>
-                        <div class="space-y-2 text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Exit Time:</span>
-                                <span class="font-semibold text-gray-900">{{ $gatePass->from_datetime->format('M d, Y h:i A') }}</span>
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-5 border-2 border-green-200 shadow-md">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">⏰</span>
+                            <h3 class="text-sm font-bold text-green-900 uppercase tracking-wide">Timing</h3>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-medium">Exit Time</span>
+                                <span class="font-bold text-gray-900">🚶 {{ $gatePass->from_datetime->format('M d, h:i A') }}</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Entry Time:</span>
-                                <span class="font-semibold text-gray-900">{{ $gatePass->to_datetime->format('M d, Y h:i A') }}</span>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-medium">Return Time</span>
+                                <span class="font-bold text-gray-900">🏠 {{ $gatePass->to_datetime->format('M d, h:i A') }}</span>
                             </div>
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Duration:</span>
-                                <span class="font-semibold text-gray-900">{{ $gatePass->from_datetime->diffForHumans($gatePass->to_datetime, true) }}</span>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600 font-medium">Duration</span>
+                                <span class="font-bold text-green-600">⌛ {{ $gatePass->from_datetime->diffForHumans($gatePass->to_datetime, true) }}</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Purpose -->
-                    <div class="bg-purple-50 rounded-xl p-4 border border-purple-100">
-                        <h3 class="text-sm font-semibold text-purple-900 mb-2">Purpose</h3>
-                        <p class="text-sm text-gray-700">{{ $gatePass->purpose }}</p>
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-5 border-2 border-purple-200 shadow-md">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-2xl">📝</span>
+                            <h3 class="text-sm font-bold text-purple-900 uppercase tracking-wide">Purpose</h3>
+                        </div>
+                        <p class="text-sm text-gray-700 leading-relaxed">{{ $gatePass->purpose }}</p>
                     </div>
 
                     <!-- Approval Status -->
                     @if($gatePass->actual_exit_time)
-                        <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
-                            <h3 class="text-sm font-semibold text-gray-900 mb-2">Scan History</h3>
-                            <div class="space-y-2 text-sm">
-                                <div class="flex items-center text-green-600">
-                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="bg-gradient-to-br from-gray-50 to-slate-50 rounded-2xl p-5 border-2 border-gray-200 shadow-md">
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="text-2xl">📊</span>
+                                <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wide">Activity Log</h3>
+                            </div>
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center gap-3 p-3 bg-green-100 rounded-xl">
+                                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                                     </svg>
-                                    Exited: {{ $gatePass->actual_exit_time->format('M d, h:i A') }}
+                                    <div class="flex-1">
+                                        <p class="font-medium text-green-800">✅ Exited Campus</p>
+                                        <p class="text-xs text-green-600">{{ $gatePass->actual_exit_time->format('M d, h:i A') }}</p>
+                                    </div>
                                 </div>
                                 @if($gatePass->actual_entry_time)
-                                    <div class="flex items-center text-blue-600">
-                                        <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <div class="flex items-center gap-3 p-3 bg-blue-100 rounded-xl">
+                                        <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                                         </svg>
-                                        Returned: {{ $gatePass->actual_entry_time->format('M d, h:i A') }}
+                                        <div class="flex-1">
+                                            <p class="font-medium text-blue-800">🏠 Returned to Campus</p>
+                                            <p class="text-xs text-blue-600">{{ $gatePass->actual_entry_time->format('M d, h:i A') }}</p>
+                                        </div>
                                     </div>
                                 @endif
                             </div>
@@ -143,14 +186,16 @@
                 </div>
 
                 <!-- Important Notice -->
-                <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4">
-                    <div class="flex items-start">
-                        <svg class="w-5 h-5 text-yellow-600 mt-0.5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                        </svg>
+                <div class="mt-6 bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-5 shadow-md">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">⚠️</span>
+                            </div>
+                        </div>
                         <div>
-                            <h4 class="text-sm font-semibold text-yellow-900 mb-1">Important</h4>
-                            <p class="text-xs text-yellow-800">Present this QR code to security at the gate. Return before the entry time to avoid penalties.</p>
+                            <h4 class="text-sm font-bold text-amber-900 mb-2">📢 Important Reminder</h4>
+                            <p class="text-xs text-amber-800 leading-relaxed">Show this QR code to security when leaving and returning. Please return before <strong>{{ $gatePass->to_datetime->format('h:i A') }}</strong> to avoid late penalties. Stay safe! 🙏</p>
                         </div>
                     </div>
                 </div>

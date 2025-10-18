@@ -115,11 +115,17 @@ class AdminController extends Controller
         $leavePass = LeavePass::findOrFail($id);
         $leavePass->update([
             'status' => 'approved',
+            'coordinator_approved' => true,
+            'warden_approved' => true,
+            'guardian_approved' => true,
             'approved_by' => $user->id,
             'approved_at' => now()
         ]);
         
-        return redirect()->back()->with('success', 'Leave pass approved successfully.');
+        // Generate QR code for approved leave pass
+        $leavePass->generateQrCode();
+        
+        return redirect()->back()->with('success', 'Leave pass approved successfully. QR code generated.');
     }
     
     public function rejectLeavePass(Request $request, $id)

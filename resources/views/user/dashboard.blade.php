@@ -1,20 +1,31 @@
 <!-- Student Dashboard -->
-<div class="w-full space-y-4 lg:space-y-6 pt-6">
+<div class="w-full space-y-6 lg:space-y-8 pt-6 pb-8">
     <!-- Welcome Section -->
-    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg shadow-lg text-white p-4 lg:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+    <div class="relative overflow-hidden bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-600 rounded-3xl shadow-2xl text-white p-5 lg:p-6">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-y-32 translate-x-32"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl translate-y-48 -translate-x-48"></div>
+        
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="flex-1">
-                <h1 class="text-xl lg:text-2xl xl:text-3xl font-bold">Welcome back, {{ auth()->user()->name }}!</h1>
-                <p class="text-blue-100 mt-1 text-sm lg:text-base">Manage your hostel passes and track your requests</p>
+                <div class="flex items-center gap-3 mb-2">
+                    <div>
+                        <h1 class="text-2xl lg:text-3xl font-bold">Hey, {{ auth()->user()->name }}!</h1>
+                        <p class="text-blue-100 mt-1 text-xs lg:text-sm">Here's your pass management hub</p>
+                    </div>
+                </div>
             </div>
-            <div class="lg:block">
-                <div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 lg:p-4">
-                    <div class="text-left lg:text-right">
-                        <p class="text-xs text-blue-200 mb-1">Student ID</p>
-                        <p class="text-sm lg:text-base font-semibold">{{ auth()->user()->student_id ?? 'Not Set' }}</p>
-                        @if(auth()->user()->hostel_room_no)
-                            <p class="text-xs text-blue-200 mt-1">Room {{ auth()->user()->hostel_room_no }}</p>
-                        @endif
+            
+            <div class="flex flex-col lg:flex-row gap-2 lg:gap-3 lg:flex-shrink-0">
+                <!-- Hostel Status -->
+                <div class="bg-white/20 backdrop-blur-xl rounded-xl px-3 py-2 border border-white/30 flex items-center gap-2">
+                    <span class="relative flex h-2.5 w-2.5 flex-shrink-0">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-400"></span>
+                    </span>
+                    <div>
+                        <p class="text-xs font-bold leading-tight whitespace-nowrap">In Campus</p>
+                        <p class="text-[10px] text-blue-100 leading-tight whitespace-nowrap">Hostel Status</p>
                     </div>
                 </div>
             </div>
@@ -45,258 +56,417 @@
     @endif
 
     <!-- Quick Stats -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6">
-        <div class="bg-white rounded-lg shadow p-3 lg:p-6 border-l-4 border-blue-500">
-            <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-blue-100 text-blue-600">
-                    <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                    </svg>
-                </div>
-                <div class="ml-2 lg:ml-4">
-                    <p class="text-xs lg:text-sm font-medium text-gray-600">Gate Passes</p>
-                    <p class="text-lg lg:text-2xl font-semibold text-gray-900">{{ $gatePassStats['total'] }}</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-lg shadow p-3 lg:p-6 border-l-4 border-purple-500">
-            <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-purple-100 text-purple-600">
-                    <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                    </svg>
-                </div>
-                <div class="ml-2 lg:ml-4">
-                    <p class="text-xs lg:text-sm font-medium text-gray-600">Leave Passes</p>
-                    <p class="text-lg lg:text-2xl font-semibold text-gray-900">{{ $leavePassStats['total'] }}</p>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div class="relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl shadow-lg p-6 border-2 border-blue-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-blue-200/30 rounded-full -translate-y-10 translate-x-10"></div>
+            <div class="relative">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-blue-700 mb-1">Gate Passes</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ $gatePassStats['total'] }}</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-lg shadow p-3 lg:p-6 border-l-4 border-green-500">
-            <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-green-100 text-green-600">
-                    <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <div class="ml-2 lg:ml-4">
-                    <p class="text-xs lg:text-sm font-medium text-gray-600">Approved</p>
-                    <p class="text-lg lg:text-2xl font-semibold text-gray-900">{{ $gatePassStats['approved'] + $leavePassStats['approved'] }}</p>
+        <div class="relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl shadow-lg p-6 border-2 border-purple-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-purple-200/30 rounded-full -translate-y-10 translate-x-10"></div>
+            <div class="relative">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 text-white shadow-lg">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Calendar outline -->
+                            <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                            <!-- Calendar rings -->
+                            <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Paper-plane (leave) symbol centered over calendar -->
+                            <path d="M4.5 12.5l15-5-7 7 2.5 5-4.5-7z" fill="currentColor" stroke="none" opacity="0.95"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-purple-700 mb-1">Leave Passes</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ $leavePassStats['total'] }}</p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-lg shadow p-3 lg:p-6 border-l-4 border-yellow-500">
-            <div class="flex items-center">
-                <div class="p-2 lg:p-3 rounded-full bg-yellow-100 text-yellow-600">
-                    <svg class="w-4 h-4 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
+        <div class="relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-lg p-6 border-2 border-green-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-green-200/30 rounded-full -translate-y-10 translate-x-10"></div>
+            <div class="relative">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 text-white shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-green-700 mb-1">Approved</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ $gatePassStats['approved'] + $leavePassStats['approved'] }}</p>
+                    </div>
                 </div>
-                <div class="ml-2 lg:ml-4">
-                    <p class="text-xs lg:text-sm font-medium text-gray-600">Pending</p>
-                    <p class="text-lg lg:text-2xl font-semibold text-gray-900">{{ $gatePassStats['pending'] + $leavePassStats['pending'] }}</p>
+            </div>
+        </div>
+
+        <div class="relative overflow-hidden bg-gradient-to-br from-amber-50 to-yellow-50 rounded-2xl shadow-lg p-6 border-2 border-amber-200 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-amber-200/30 rounded-full -translate-y-10 translate-x-10"></div>
+            <div class="relative">
+                <div class="flex items-center gap-4">
+                    <div class="p-3 rounded-2xl bg-gradient-to-br from-amber-500 to-yellow-600 text-white shadow-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-amber-700 mb-1">Pending</p>
+                        <p class="text-3xl font-bold text-gray-900">{{ $gatePassStats['pending'] + $leavePassStats['pending'] }}</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Quick Actions -->
-    <div class="bg-white rounded-lg shadow">
-    <!-- Header -->
-    <div class="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-200">
-        <h2 class="text-base lg:text-lg font-semibold text-gray-900">Quick Actions</h2>
-    </div>
+    <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100">
+        <!-- Header -->
+        <div class="px-6 lg:px-8 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center">
+                    <span class="text-xl">⚡</span>
+                </div>
+                <h2 class="text-xl lg:text-2xl font-bold text-gray-900">Quick Actions</h2>
+            </div>
+        </div>
 
-    <!-- Quick Actions Grid -->
-    <div class="p-4 lg:p-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            
-            <!-- Apply for Gate Pass -->
-            @if($hasOverlappingPass)
-                <div class="block p-4 lg:p-6 bg-gradient-to-r from-red-50 to-red-100 rounded-lg border border-red-200 opacity-70 cursor-not-allowed">
-                    <div class="flex items-center">
-                        <div class="p-2 lg:p-3 rounded-full bg-red-400 text-white">
-                            <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
+        <!-- Quick Actions Grid -->
+        <div class="p-6 lg:p-8">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                
+                <!-- Gate Pass QR -->
+                @php
+                    $latestGatePass = auth()->user()->gatePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                @endphp
+                @if($latestGatePass)
+                    <a href="{{ route('qr.gatepass.show', $latestGatePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl border-2 border-cyan-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-cyan-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-900 group-hover:text-cyan-600 transition-colors truncate">Gate Pass</h3>
+                                <p class="text-xs text-gray-600 truncate">QR Code</p>
+                            </div>
                         </div>
-                        <div class="ml-3 lg:ml-4">
-                            <h3 class="text-sm lg:text-lg font-medium text-red-600">Apply for Gate Pass</h3>
-                            <p class="text-xs lg:text-sm text-red-600">Active pass exists - wait until expiry</p>
+                    </a>
+                @else
+                    <div class="relative overflow-hidden bg-gradient-to-br from-gray-50 to-slate-50 rounded-2xl border-2 border-gray-200 p-4 opacity-50">
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-gray-400 to-slate-500 text-white shadow-lg flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-500 truncate">Gate Pass</h3>
+                                <p class="text-xs text-gray-400 truncate">No QR</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-            @else
-                <a href="{{ route('gatePass') }}" class="group block p-4 lg:p-6 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:shadow-md transition-all duration-200">
-                    <div class="flex items-center">
-                        <div class="p-2 lg:p-3 rounded-full bg-blue-500 text-white group-hover:bg-blue-600 transition-colors">
-                            <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                @endif
+
+                <!-- Leave Pass QR -->
+                @php
+                    $latestLeavePass = auth()->user()->leavePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                @endphp
+                @if($latestLeavePass)
+                    <a href="{{ route('qr.leavepass.show', $latestLeavePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl border-2 border-violet-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-violet-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-900 group-hover:text-violet-600 transition-colors truncate">Leave Pass</h3>
+                                <p class="text-xs text-gray-600 truncate">QR Code</p>
+                            </div>
+                        </div>
+                    </a>
+                @else
+                    <div class="relative overflow-hidden bg-gradient-to-br from-gray-50 to-slate-50 rounded-2xl border-2 border-gray-200 p-4 opacity-50">
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-gray-400 to-slate-500 text-white shadow-lg flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-500 truncate">Leave Pass</h3>
+                                <p class="text-xs text-gray-400 truncate">No QR</p>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                <!-- Apply for Gate Pass -->
+                @if($hasOverlappingPass)
+                    <div class="relative overflow-hidden bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl border-2 border-red-200 p-4 opacity-60 cursor-not-allowed">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-red-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-red-400 to-rose-500 text-white shadow-lg flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-red-600 truncate">Gate Pass</h3>
+                                <p class="text-xs text-red-500 truncate">Blocked</p>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ route('gatePass') }}" class="group relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border-2 border-blue-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-blue-200/30 rounded-full -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-500"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-900 group-hover:text-blue-600 transition-colors truncate">Gate Pass</h3>
+                                <p class="text-xs text-gray-600 truncate">Apply Now</p>
+                            </div>
+                        </div>
+                    </a>
+                @endif
+
+                <!-- Apply for Leave Pass -->
+                @if($hasBlockingLeavePass)
+                    <div class="relative overflow-hidden bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl border-2 border-red-200 p-4 opacity-60 cursor-not-allowed">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-red-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-red-400 to-rose-500 text-white shadow-lg flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                    <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.5 12.5l15-5-7 7 2.5 5-4.5-7z" fill="currentColor" stroke="none" opacity="0.95"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-red-600 truncate">Leave Pass</h3>
+                                <p class="text-xs text-red-500 truncate">Blocked</p>
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ route('leavePass') }}" class="group relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border-2 border-purple-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-purple-200/30 rounded-full -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-500"></div>
+                        <div class="relative flex items-center gap-3">
+                            <div class="p-3 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                    <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M4.5 12.5l15-5-7 7 2.5 5-4.5-7z" fill="currentColor" stroke="none" opacity="0.95"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <h3 class="text-sm font-bold text-gray-900 group-hover:text-purple-600 transition-colors truncate">Leave Pass</h3>
+                                <p class="text-xs text-gray-600 truncate">Apply Now</p>
+                            </div>
+                        </div>
+                    </a>
+                @endif
+
+                <!-- View Pass History -->
+                <a href="#" class="group relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl border-2 border-green-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-200/30 rounded-full -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div class="relative flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
                             </svg>
                         </div>
-                        <div class="ml-3 lg:ml-4">
-                            <h3 class="text-sm lg:text-lg font-medium text-gray-900 group-hover:text-blue-700">Apply for Gate Pass</h3>
-                            <p class="text-xs lg:text-sm text-gray-600">Request short-term exit permission</p>
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-sm font-bold text-gray-900 group-hover:text-green-600 transition-colors truncate">History</h3>
+                            <p class="text-xs text-gray-600 truncate">View All</p>
                         </div>
                     </div>
                 </a>
-            @endif
 
-            <!-- Apply for Leave Pass -->
-            <a href="{{ route('leavePass') }}" class="group block p-4 lg:p-6 bg-gradient-to-r from-purple-50 to-purple-100 rounded-lg border border-purple-200 hover:shadow-md transition-all duration-200">
-                <div class="flex items-center">
-                    <div class="p-2 lg:p-3 rounded-full bg-purple-500 text-white group-hover:bg-purple-600 transition-colors">
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                        </svg>
-                    </div>
-                    <div class="ml-3 lg:ml-4">
-                        <h3 class="text-sm lg:text-lg font-medium text-gray-900 group-hover:text-purple-700">Apply for Leave Pass</h3>
-                        <p class="text-xs lg:text-sm text-gray-600">Request permission for extended leave</p>
-                    </div>
-                </div>
-            </a>
-
-            <!-- View Pass History -->
-            <a href="#" class="group block p-4 lg:p-6 bg-gradient-to-r from-green-50 to-green-100 rounded-lg border border-green-200 hover:shadow-md transition-all duration-200">
-                <div class="flex items-center">
-                    <div class="p-2 lg:p-3 rounded-full bg-green-500 text-white group-hover:bg-green-600 transition-colors">
-                        <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                        </svg>
-                    </div>
-                    <div class="ml-3 lg:ml-4">
-                        <h3 class="text-sm lg:text-lg font-medium text-gray-900 group-hover:text-green-700">View Pass History</h3>
-                        <p class="text-xs lg:text-sm text-gray-600">Check your previous applications</p>
-                    </div>
-                </div>
-            </a>
-
+            </div>
         </div>
     </div>
-</div>
 
     <!-- Recent Activities & Current Status -->
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 lg:gap-6">
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 lg:gap-8">
         <!-- Recent Activities -->
-        <div class="xl:col-span-2 bg-white rounded-lg shadow">
-            <div class="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-200">
-                <h2 class="text-base lg:text-lg font-semibold text-gray-900">Recent Activities</h2>
+        <div class="xl:col-span-2 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100" x-data="{ activityPage: 1, activitiesPerPage: 4, get totalActivityPages() { return Math.ceil({{ $recentGatePasses->count() + $recentLeavePasses->count() }} / this.activitiesPerPage); }, updateActivityVisibility() { document.querySelectorAll('.activity-item').forEach((item, index) => { const start = (this.activityPage - 1) * this.activitiesPerPage; const end = start + this.activitiesPerPage; if (index >= start && index < end) { item.style.display = 'block'; } else { item.style.display = 'none'; } }); } }" x-init="updateActivityVisibility()">
+            <div class="px-6 lg:px-8 py-5 border-b border-gray-100">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                            <span class="text-xl">📊</span>
+                        </div>
+                        <h2 class="text-xl lg:text-2xl font-bold text-gray-900">Recent Activities</h2>
+                    </div>
+                    
+                    <!-- Pagination Controls -->
+                    @if($recentGatePasses->count() + $recentLeavePasses->count() > 4)
+                    <div class="flex items-center space-x-2">
+                        <button @click="if(activityPage > 1) { activityPage--; updateActivityVisibility(); }" :disabled="activityPage === 1" :class="activityPage === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-indigo-100'" class="p-1.5 bg-white rounded-lg border-2 border-indigo-300 transition-colors">
+                            <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
+                        </button>
+                        <span class="text-xs font-semibold text-gray-700 min-w-[50px] text-center" x-text="activityPage + ' / ' + totalActivityPages"></span>
+                        <button @click="if(activityPage < totalActivityPages) { activityPage++; updateActivityVisibility(); }" :disabled="activityPage === totalActivityPages" :class="activityPage === totalActivityPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-indigo-100'" class="p-1.5 bg-white rounded-lg border-2 border-indigo-300 transition-colors">
+                            <svg class="w-4 h-4 text-indigo-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    @endif
+                </div>
             </div>
-            <div class="p-4 lg:p-6">
+            <div class="p-6 lg:p-8 min-h-[700px]">
                 <div class="space-y-4">
                     @if($recentGatePasses->count() > 0 || $recentLeavePasses->count() > 0)
                         <!-- Recent Gate Passes -->
                         @foreach($recentGatePasses as $pass)
-                            <div class="flex items-start space-x-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
-                                <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
-                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="text-sm font-medium text-gray-900">Gate Pass Request</p>
-                                        <div class="flex gap-1">
-                                            <span class="px-2 py-1 text-xs font-medium rounded-full 
-                                                @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
-                                                @elseif($pass->status === 'approved') bg-green-100 text-green-800
-                                                @elseif($pass->status === 'rejected') bg-red-100 text-red-800
-                                                @else bg-gray-100 text-gray-800 @endif">
-                                                {{ ucfirst($pass->status) }}
-                                            </span>
-                                            @if($pass->is_expired)
-                                                <span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">
-                                                    Expired
-                                                </span>
-                                            @endif
+                            <div class="activity-item group relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border-2 border-blue-200 p-5 hover:shadow-xl transition-all duration-300">
+                                <div class="absolute top-0 right-0 w-24 h-24 bg-blue-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                                <div class="relative flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                            </svg>
                                         </div>
                                     </div>
-                                    <p class="text-sm text-gray-600 truncate">{{ Str::limit($pass->purpose, 50) }}</p>
-                                    <div class="flex items-center mt-1 text-xs text-gray-500">
-                                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                        </svg>
-                                        {{ $pass->from_datetime->format('M d, Y h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}
-                                    </div>
-                                    @if($pass->actual_entry_time)
-                                        <p class="text-xs text-green-600 mt-1">✓ Checked in: {{ $pass->actual_entry_time->format('M d, h:i A') }}</p>
-                                    @endif
-                                    @if($pass->status === 'approved' && $pass->qr_code)
-                                        <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-3 py-1 text-xs font-medium text-blue-700 bg-blue-100 hover:bg-blue-200 rounded-md transition-colors">
-                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <p class="text-base font-bold text-gray-900">Gate Pass</p>
+                                            <div class="flex gap-2">
+                                                <span class="px-3 py-1 text-xs font-bold rounded-full shadow-md
+                                                    @if($pass->status === 'pending') bg-gradient-to-r from-amber-400 to-yellow-500 text-white
+                                                    @elseif($pass->status === 'approved') bg-gradient-to-r from-green-400 to-emerald-500 text-white
+                                                    @elseif($pass->status === 'rejected') bg-gradient-to-r from-red-400 to-rose-500 text-white
+                                                    @else bg-gradient-to-r from-gray-400 to-gray-500 text-white @endif">
+                                                    {{ ucfirst($pass->status) }}
+                                                </span>
+                                                @if($pass->is_expired)
+                                                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-gray-400 text-white shadow-md">
+                                                        ⏱️ Expired
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-gray-700 mb-2 leading-relaxed">{{ Str::limit($pass->purpose, 60) }}</p>
+                                        <div class="flex items-center text-xs text-gray-600 mb-2">
+                                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                             </svg>
-                                            View QR Code
-                                        </a>
-                                    @endif
-                                    <p class="text-xs text-gray-400 mt-1">{{ $pass->created_at->diffForHumans() }}</p>
+                                            <span class="font-medium">{{ $pass->from_datetime->format('M d, h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}</span>
+                                        </div>
+                                        @if($pass->actual_entry_time)
+                                            <div class="flex items-center gap-1 text-xs text-green-600 font-medium mb-2">
+                                                <span>✅</span>
+                                                <span>Checked in: {{ $pass->actual_entry_time->format('M d, h:i A') }}</span>
+                                            </div>
+                                        @endif
+                                        <div class="flex items-center justify-between">
+                                            @if($pass->status === 'approved' && $pass->qr_code)
+                                                <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center gap-1 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 rounded-xl shadow-md hover:shadow-lg transition-all duration-300">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                                    </svg>
+                                                    View QR
+                                                </a>
+                                            @endif
+                                            <p class="text-xs text-gray-500 ml-auto">⏰ {{ $pass->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
 
                         <!-- Recent Leave Passes -->
                         @foreach($recentLeavePasses as $pass)
-                            <div class="flex items-start space-x-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
-                                <div class="flex-shrink-0">
-                                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
-                                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center justify-between">
-                                        <p class="text-sm font-medium text-gray-900">Leave Pass Request</p>
-                                        <div class="flex gap-1">
-                                            <span class="px-2 py-1 text-xs font-medium rounded-full 
-                                                @if($pass->status === 'pending') bg-yellow-100 text-yellow-800
-                                                @elseif($pass->status === 'approved') bg-green-100 text-green-800
-                                                @elseif($pass->status === 'rejected') bg-red-100 text-red-800
-                                                @else bg-gray-100 text-gray-800 @endif">
-                                                {{ ucfirst($pass->status) }}
-                                            </span>
-                                            @if($pass->is_expired)
-                                                <span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">
-                                                    Expired
-                                                </span>
-                                            @endif
+                            <div class="activity-item group relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border-2 border-purple-200 p-5 hover:shadow-xl transition-all duration-300">
+                                <div class="absolute top-0 right-0 w-24 h-24 bg-purple-200/30 rounded-full -translate-y-12 translate-x-12"></div>
+                                <div class="relative flex items-start gap-4">
+                                    <div class="flex-shrink-0">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg">
+                                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                <!-- Calendar outline -->
+                                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                                                <!-- Calendar rings -->
+                                                <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <!-- Paper-plane (leave) symbol centered over calendar -->
+                                                <path d="M4.5 12.5l15-5-7 7 2.5 5-4.5-7z" fill="currentColor" stroke="none" opacity="0.95"/>
+                                            </svg>
                                         </div>
                                     </div>
-                                    <p class="text-sm text-gray-600 truncate">{{ Str::limit($pass->purpose ?? 'Leave request', 50) }}</p>
-                                    <div class="flex items-center mt-1 text-xs text-gray-500">
-                                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                                        </svg>
-                                        {{ $pass->from_date->format('M d, Y') }} to {{ $pass->to_date->format('M d, Y') }}
-                                    </div>
-                                    @if($pass->status === 'approved' && $pass->qr_code)
-                                        <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-3 py-1 text-xs font-medium text-purple-700 bg-purple-100 hover:bg-purple-200 rounded-md transition-colors">
-                                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <p class="text-base font-bold text-gray-900">Leave Pass</p>
+                                            <div class="flex gap-2">
+                                                <span class="px-3 py-1 text-xs font-bold rounded-full shadow-md
+                                                    @if($pass->status === 'pending') bg-gradient-to-r from-amber-400 to-yellow-500 text-white
+                                                    @elseif($pass->status === 'approved') bg-gradient-to-r from-green-400 to-emerald-500 text-white
+                                                    @elseif($pass->status === 'rejected') bg-gradient-to-r from-red-400 to-rose-500 text-white
+                                                    @else bg-gradient-to-r from-gray-400 to-gray-500 text-white @endif">
+                                                    {{ ucfirst($pass->status) }}
+                                                </span>
+                                                @if($pass->is_expired)
+                                                    <span class="px-3 py-1 text-xs font-bold rounded-full bg-gray-400 text-white shadow-md">
+                                                        ⏱️ Expired
+                                                    </span>
+                                                @endif
+                                            </div>
+                                        </div>
+                                        <p class="text-sm text-gray-700 mb-2 leading-relaxed">{{ Str::limit($pass->purpose ?? 'Leave request', 60) }}</p>
+                                        <div class="flex items-center text-xs text-gray-600 mb-2">
+                                            <svg class="w-4 h-4 mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
+                                                <path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                                             </svg>
-                                            View QR Code
-                                        </a>
-                                    @endif
-                                    <p class="text-xs text-gray-400 mt-1">{{ $pass->created_at->diffForHumans() }}</p>
+                                            <span class="font-medium">{{ $pass->from_date->format('M d, Y') }} → {{ $pass->to_date->format('M d, Y') }}</span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            @if($pass->status === 'approved' && $pass->qr_code)
+                                                <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center gap-1 px-4 py-2 text-xs font-bold text-white bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 rounded-xl shadow-md hover:shadow-lg transition-all duration-300">
+                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                                                    </svg>
+                                                    View QR
+                                                </a>
+                                            @endif
+                                            <p class="text-xs text-gray-500 ml-auto">⏰ {{ $pass->created_at->diffForHumans() }}</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         @endforeach
                     @else
                         <!-- Placeholder for no activities -->
-                        <div class="text-center py-8">
-                            <div class="mx-auto h-12 w-12 text-gray-400">
-                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
-                                </svg>
+                        <div class="text-center py-12">
+                            <div class="mx-auto w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl flex items-center justify-center mb-4">
+                                <span class="text-4xl">📋</span>
                             </div>
-                            <p class="mt-2 text-sm text-gray-500">No recent activities</p>
-                            <p class="text-xs text-gray-400 mt-1">Your pass applications and updates will appear here</p>
+                            <p class="text-lg font-semibold text-gray-900 mb-2">No Recent Activities</p>
+                            <p class="text-sm text-gray-500">Your pass applications will appear here</p>
                         </div>
                     @endif
                 </div>
@@ -304,114 +474,47 @@
         </div>
 
         <!-- Current Status -->
-        <div class="xl:col-span-1 bg-white rounded-lg shadow">
-            <div class="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-200">
-                <h2 class="text-base lg:text-lg font-semibold text-gray-900">Current Status</h2>
+        <div class="xl:col-span-1 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100">
+            <div class="px-6 py-5 border-b border-gray-100">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                        <span class="text-xl">📍</span>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-900">Your Profile</h2>
+                </div>
             </div>
-            <div class="p-4 lg:p-6">
-                <!-- Student Information -->
-                <div class="mb-6 border-b border-gray-200 pb-4">
-                    <h3 class="text-sm font-medium text-gray-700 mb-3">Student Information</h3>
-                    <div class="space-y-2 text-xs lg:text-sm">
-                        @if(auth()->user()->student_id)
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Student ID:</span>
-                                <span class="font-medium">{{ auth()->user()->student_id }}</span>
-                            </div>
-                        @endif
-                        @if(auth()->user()->hostel_room_no)
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Room Number:</span>
-                                <span class="font-medium">{{ auth()->user()->hostel_room_no }}</span>
-                            </div>
-                        @endif
-                        @if(auth()->user()->course && auth()->user()->year)
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Course:</span>
-                                <span class="font-medium">{{ auth()->user()->course }} - {{ auth()->user()->year }}</span>
-                            </div>
-                        @endif
-                        @if(auth()->user()->department)
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Department:</span>
-                                <span class="font-medium text-xs">{{ auth()->user()->department }}</span>
-                            </div>
-                        @endif
-                    </div>
-                </div>
-
-                <!-- Hostel Status -->
-                <div class="mb-6 border-b border-gray-200 pb-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-700">Hostel Status</span>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            <div class="w-2 h-2 bg-green-400 rounded-full mr-1"></div>
-                            In Hostel
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Guardian Information -->
-                @if(auth()->user()->guardian_name)
-                <div class="mb-6 border-b border-gray-200 pb-4">
-                    <h3 class="text-sm font-medium text-gray-700 mb-3">Emergency Contact</h3>
-                    <div class="bg-gray-50 rounded-lg p-3">
-                        <div class="space-y-1 text-xs lg:text-sm">
-                            <div class="flex justify-between">
-                                <span class="text-gray-600">Name:</span>
-                                <span class="font-medium">{{ auth()->user()->guardian_name }}</span>
-                            </div>
-                            @if(auth()->user()->guardian_relation)
-                                <div class="flex justify-between">
-                                    <span class="text-gray-600">Relation:</span>
-                                    <span class="font-medium capitalize">{{ auth()->user()->guardian_relation }}</span>
-                                </div>
-                            @endif
-                            @if(auth()->user()->guardian_contact_no)
-                                <div class="flex justify-between">
-                                    <span class="text-gray-600">Contact:</span>
-                                    <span class="font-medium">{{ auth()->user()->guardian_contact_no }}</span>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-                @endif
-
+            <div class="p-6">
                 <!-- Active Passes -->
                 <div class="mb-6">
-                    <h3 class="text-sm font-medium text-gray-700 mb-3">Active Passes</h3>
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="text-lg">🎯</span>
+                        <h3 class="text-sm font-bold text-gray-900 uppercase tracking-wide">Active Passes</h3>
+                    </div>
                     
                     @if($activeGatePasses->count() > 0 || $activeLeavePasses->count() > 0)
                         <div class="space-y-3">
                             <!-- Active Gate Passes -->
                             @foreach($activeGatePasses as $pass)
-                                <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                                    <div class="flex items-start justify-between">
+                                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-4 border-2 border-blue-200 hover:shadow-xl transition-all duration-300 group">
+                                    <div class="flex items-start justify-between gap-2">
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <div class="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
-                                                <h4 class="text-sm font-medium text-gray-900">Gate Pass</h4>
-                                                <span class="ml-2 px-2 py-0.5 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                                            <div class="flex items-center flex-wrap gap-2 mb-2">
+                                                <h4 class="text-sm font-bold text-gray-900">Gate Pass</h4>
+                                                <span class="px-2.5 py-1 text-xs font-bold bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow">✓ Active</span>
                                             </div>
-                                            <p class="text-xs text-gray-600 mt-1">{{ Str::limit($pass->purpose, 40) }}</p>
-                                            <div class="flex items-center mt-2 text-xs text-gray-500">
-                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                </svg>
-                                                {{ $pass->from_datetime->format('M d, h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}
+                                            <p class="text-xs font-medium text-gray-700 line-clamp-2 mb-2">{{ $pass->purpose }}</p>
+                                            <div class="flex items-center gap-1 text-xs text-blue-600 font-medium mb-3">
+                                                <span>{{ $pass->from_datetime->format('M d, h:i A') }} - {{ $pass->to_datetime->format('h:i A') }}</span>
                                             </div>
                                             @if($pass->qr_code)
-                                                <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-2 py-1 text-xs font-medium text-blue-700 bg-white hover:bg-blue-50 border border-blue-300 rounded-md transition-colors">
-                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                                                    </svg>
-                                                    QR Code
+                                                <a href="{{ route('qr.gatepass.show', $pass->id) }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-blue-700 bg-white hover:bg-blue-50 border-2 border-blue-300 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-md hover:shadow-lg">
+                                                    <span>📱</span>
+                                                    Show QR Code
                                                 </a>
                                             @endif
                                         </div>
                                         @if($pass->pass_type === 'special')
-                                            <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full">Extended</span>
+                                            <span class="px-2.5 py-1.5 text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-400 text-white rounded-xl shadow whitespace-nowrap">⭐ Extended</span>
                                         @endif
                                     </div>
                                 </div>
@@ -419,27 +522,21 @@
 
                             <!-- Active Leave Passes -->
                             @foreach($activeLeavePasses as $pass)
-                                <div class="bg-purple-50 border border-purple-200 rounded-lg p-3">
-                                    <div class="flex items-start justify-between">
+                                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-4 border-2 border-purple-200 hover:shadow-xl transition-all duration-300 group">
+                                    <div class="flex items-start justify-between gap-2">
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <div class="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>
-                                                <h4 class="text-sm font-medium text-gray-900">Leave Pass</h4>
-                                                <span class="ml-2 px-2 py-0.5 text-xs font-medium bg-green-100 text-green-800 rounded-full">Active</span>
+                                            <div class="flex items-center flex-wrap gap-2 mb-2">
+                                                <h4 class="text-sm font-bold text-gray-900">Leave Pass</h4>
+                                                <span class="px-2.5 py-1 text-xs font-bold bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl shadow">✓ Active</span>
                                             </div>
-                                            <p class="text-xs text-gray-600 mt-1">{{ Str::limit($pass->purpose ?? 'Extended leave', 40) }}</p>
-                                            <div class="flex items-center mt-2 text-xs text-gray-500">
-                                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                                                </svg>
-                                                {{ $pass->from_date->format('M d, Y') }} - {{ $pass->to_date->format('M d, Y') }}
+                                            <p class="text-xs font-medium text-gray-700 line-clamp-2 mb-2">{{ $pass->purpose ?? 'Extended leave' }}</p>
+                                            <div class="flex items-center gap-1 text-xs text-purple-600 font-medium mb-3">
+                                                <span>{{ $pass->from_date->format('M d, Y') }} - {{ $pass->to_date->format('M d, Y') }}</span>
                                             </div>
                                             @if($pass->qr_code)
-                                                <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center mt-2 px-2 py-1 text-xs font-medium text-purple-700 bg-white hover:bg-purple-50 border border-purple-300 rounded-md transition-colors">
-                                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-                                                    </svg>
-                                                    QR Code
+                                                <a href="{{ route('qr.leavepass.show', $pass->id) }}" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-purple-700 bg-white hover:bg-purple-50 border-2 border-purple-300 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-md hover:shadow-lg">
+                                                    <span>📱</span>
+                                                    Show QR Code
                                                 </a>
                                             @endif
                                         </div>
@@ -448,46 +545,100 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="text-center py-4">
-                            <p class="text-sm text-gray-500">No active passes</p>
-                            <p class="text-xs text-gray-400 mt-1">Approved passes will appear here until they expire</p>
+                        <div class="text-center py-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl border-2 border-dashed border-gray-300">
+                            <span class="text-4xl mb-2 block">📭</span>
+                            <p class="text-sm font-bold text-gray-700">No active passes</p>
+                            <p class="text-xs text-gray-500 mt-1">Approved passes will show up here</p>
                         </div>
                     @endif
                 </div>
 
                 <!-- Gate Pass Eligibility Status -->
                 @if($hasOverlappingPass)
-                    <div class="bg-red-50 rounded-lg p-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-                                </svg>
+                    <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl p-4 border-2 border-red-200 mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-red-500 to-rose-600 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">🚫</span>
                             </div>
-                            <div class="ml-3">
-                                <h3 class="text-sm font-medium text-red-800">Cannot Apply - Active Pass Exists</h3>
-                                <div class="mt-1 text-sm text-red-700">
-                                    <p>Wait until your current pass expires to apply for another</p>
-                                    @if($overlappingPasses->first())
-                                        <p class="text-xs mt-1">Current pass expires: <span class="font-medium">{{ $overlappingPasses->first()->to_datetime->format('M d, h:i A') }}</span></p>
-                                    @endif
-                                </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm font-bold text-red-900 mb-1">Gate Pass Blocked</h3>
+                                <p class="text-xs text-red-700 font-medium mb-2">Wait for your current pass to expire before applying for another</p>
+                                @if($overlappingPasses->first())
+                                    <div class="bg-white/60 backdrop-blur rounded-xl p-2 text-xs">
+                                        <span class="text-red-600 font-medium">⏰ Expires: </span>
+                                        <span class="font-bold text-red-900">{{ $overlappingPasses->first()->to_datetime->format('M d, h:i A') }}</span>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>
                 @else
-                    <div class="bg-green-50 rounded-lg p-4">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0">
-                                <svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                                </svg>
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-4 border-2 border-green-200 mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">✅</span>
                             </div>
-                            <div class="ml-3">
-                                <h3 class="text-sm font-medium text-green-800">Gate Pass Available</h3>
-                                <div class="mt-1 text-sm text-green-700">
-                                    <p>You can apply for a gate pass now</p>
-                                    <p class="text-xs mt-1">Weekend ≤4hrs: warden only • Weekend >4hrs or weekdays: guardian + warden</p>
+                            <div class="flex-1">
+                                <h3 class="text-sm font-bold text-green-900 mb-1">Gate Pass Available</h3>
+                                <p class="text-xs text-green-700 font-medium mb-2">You can apply for a gate pass now</p>
+                                <div class="bg-white/60 backdrop-blur rounded-xl p-2 text-xs space-y-1">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-bold text-green-700">🕐</span>
+                                        <span class="text-green-800"><span class="font-bold">Weekend ≤4hrs:</span> Warden only</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-bold text-green-700">📅</span>
+                                        <span class="text-green-800"><span class="font-bold">Weekend >4hrs/Weekdays:</span> Guardian + Warden</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
+                <!-- Leave Pass Eligibility Status -->
+                @if($hasBlockingLeavePass)
+                    <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-2xl p-4 border-2 border-red-200">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-red-500 to-rose-600 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">🚫</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm font-bold text-red-900 mb-1">Leave Pass Blocked</h3>
+                                @if($hasPendingLeavePass)
+                                    <p class="text-xs text-red-700 font-medium mb-2">You have a pending leave pass request</p>
+                                    <div class="bg-white/60 backdrop-blur rounded-xl p-2 text-xs">
+                                        <span class="text-red-600 font-medium">⏳ Status: </span>
+                                        <span class="font-bold text-red-900">Waiting for approval</span>
+                                    </div>
+                                @elseif($hasActiveLeavePass)
+                                    <p class="text-xs text-red-700 font-medium mb-2">You have an active leave pass</p>
+                                    <div class="bg-white/60 backdrop-blur rounded-xl p-2 text-xs">
+                                        <span class="text-red-600 font-medium">⏰ Ends: </span>
+                                        <span class="font-bold text-red-900">{{ $hasActiveLeavePass->to_date->format('M d, Y') }}</span>
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                @else
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-4 border-2 border-green-200">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                                <span class="text-xl">✅</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-sm font-bold text-green-900 mb-1">Leave Pass Available</h3>
+                                <p class="text-xs text-green-700 font-medium mb-2">You can apply for a leave pass now</p>
+                                <div class="bg-white/60 backdrop-blur rounded-xl p-2 text-xs space-y-1">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-bold text-green-700">📋</span>
+                                        <span class="text-green-800">Multi-day absence</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="font-bold text-green-700">✓</span>
+                                        <span class="text-green-800">3-level approval needed</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -498,122 +649,123 @@
     </div>
 
     <!-- Pass Guidelines -->
-    <div class="bg-white rounded-lg shadow">
-        <div class="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-200">
-            <h2 class="text-base lg:text-lg font-semibold text-gray-900">Pass Guidelines</h2>
+    <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-gray-100">
+        <div class="px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center">
+                    <span class="text-xl">📖</span>
+                </div>
+                <h2 class="text-xl font-bold text-gray-900">Pass Guidelines</h2>
+            </div>
         </div>
-        <div class="p-4 lg:p-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 lg:gap-6">
+        <div class="p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
                 <!-- Gate Pass Guidelines -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 lg:p-6 rounded-lg border border-blue-200">
-                    <h3 class="text-sm lg:text-base font-medium text-gray-900 mb-3 flex items-center">
-                        <div class="w-5 h-5 lg:w-6 lg:h-6 bg-blue-100 rounded-full flex items-center justify-center mr-2">
-                            <svg class="w-3 h-3 lg:w-4 lg:h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path>
-                            </svg>
+                <div class="relative overflow-hidden bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-2xl border-2 border-blue-200 hover:shadow-xl transition-all duration-300 group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-200/30 rounded-full -mr-12 -mt-12"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">🎫</span>
+                            <h3 class="text-base font-bold text-gray-900">Gate Pass Rules</h3>
                         </div>
-                        Gate Pass Rules
-                    </h3>
-                    <ul class="space-y-2 text-xs lg:text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <span class="text-green-500 mr-2 text-sm">✓</span>
-                            <span><strong>Weekend ≤4hrs:</strong> Warden approval only</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-orange-500 mr-2 text-sm">!</span>
-                            <span><strong>Weekend >4hrs:</strong> Guardian + warden approval</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 text-sm">⚠</span>
-                            <span><strong>Weekdays:</strong> Guardian + warden approval required</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-blue-500 mr-2 text-sm">ℹ</span>
-                            <span>Approved passes expire automatically after entry time</span>
-                        </li>
-                    </ul>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-green-500 font-bold flex-shrink-0">✓</span>
+                                <span class="text-gray-700"><span class="font-bold text-green-700">Weekend ≤4hrs:</span> Warden only</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-amber-500 font-bold flex-shrink-0">!</span>
+                                <span class="text-gray-700"><span class="font-bold text-amber-700">Weekend >4hrs:</span> Guardian + Warden</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-red-500 font-bold flex-shrink-0">⚠</span>
+                                <span class="text-gray-700"><span class="font-bold text-red-700">Weekdays:</span> Guardian + Warden</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-blue-100/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-blue-600 font-bold flex-shrink-0">ℹ</span>
+                                <span class="text-gray-700">Auto-expires after entry time</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Leave Pass Guidelines -->
-                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 lg:p-6 rounded-lg border border-purple-200">
-                    <h3 class="text-sm lg:text-base font-medium text-gray-900 mb-3 flex items-center">
-                        <div class="w-5 h-5 lg:w-6 lg:h-6 bg-purple-100 rounded-full flex items-center justify-center mr-2">
-                            <svg class="w-3 h-3 lg:w-4 lg:h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 4v10a2 2 0 002 2h4a2 2 0 002-2V11m-6 0h8m-8 0H6a2 2 0 00-2 2v6a2 2 0 002 2h2"></path>
-                            </svg>
+                <div class="relative overflow-hidden bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl border-2 border-purple-200 hover:shadow-xl transition-all duration-300 group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-purple-200/30 rounded-full -mr-12 -mt-12"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">📅</span>
+                            <h3 class="text-base font-bold text-gray-900">Leave Pass Rules</h3>
                         </div>
-                        Leave Pass Rules
-                    </h3>
-                    <ul class="space-y-2 text-xs lg:text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">1</span>
-                            <span><strong>Coordinator/HOD</strong> approval required first</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">2</span>
-                            <span><strong>Warden</strong> approval required second</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">3</span>
-                            <span><strong>Guardian</strong> consent required last</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-blue-500 mr-2">ℹ</span>
-                            <span>Approved passes expire automatically after return date</span>
-                        </li>
-                    </ul>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-purple-600 font-bold flex-shrink-0">1️⃣</span>
+                                <span class="text-gray-700"><span class="font-bold text-purple-700">Coordinator/HOD</span> first</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-purple-600 font-bold flex-shrink-0">2️⃣</span>
+                                <span class="text-gray-700"><span class="font-bold text-purple-700">Warden</span> second</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-purple-600 font-bold flex-shrink-0">3️⃣</span>
+                                <span class="text-gray-700"><span class="font-bold text-purple-700">Guardian</span> last</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-purple-100/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-purple-600 font-bold flex-shrink-0">ℹ</span>
+                                <span class="text-gray-700">Auto-expires after return date</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Additional Guidelines for larger screens -->
-                <div class="hidden xl:block bg-gradient-to-br from-green-50 to-green-100 p-4 lg:p-6 rounded-lg border border-green-200">
-                    <h3 class="text-sm lg:text-base font-medium text-gray-900 mb-3 flex items-center">
-                        <div class="w-5 h-5 lg:w-6 lg:h-6 bg-green-100 rounded-full flex items-center justify-center mr-2">
-                            <svg class="w-3 h-3 lg:w-4 lg:h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                            </svg>
+                <div class="hidden xl:block relative overflow-hidden bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-2xl border-2 border-green-200 hover:shadow-xl transition-all duration-300 group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-green-200/30 rounded-full -mr-12 -mt-12"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">💡</span>
+                            <h3 class="text-base font-bold text-gray-900">Pro Tips</h3>
                         </div>
-                        General Guidelines
-                    </h3>
-                    <ul class="space-y-2 text-xs lg:text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <span class="text-blue-500 mr-2">⏰</span>
-                            <span>Apply at least 24 hours in advance</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-purple-500 mr-2">📋</span>
-                            <span>Keep digital copies of all approvals</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-orange-500 mr-2">🔔</span>
-                            <span>Check email for approval notifications</span>
-                        </li>
-                    </ul>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-green-600 font-bold flex-shrink-0">⏰</span>
+                                <span class="text-gray-700">Apply 24hrs in advance</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-green-600 font-bold flex-shrink-0">📋</span>
+                                <span class="text-gray-700">Save approval screenshots</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-green-600 font-bold flex-shrink-0">🔔</span>
+                                <span class="text-gray-700">Check email for updates</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <!-- Emergency Guidelines for very large screens -->
-                <div class="hidden 2xl:block bg-gradient-to-br from-red-50 to-red-100 p-4 lg:p-6 rounded-lg border border-red-200">
-                    <h3 class="text-sm lg:text-base font-medium text-gray-900 mb-3 flex items-center">
-                        <div class="w-5 h-5 lg:w-6 lg:h-6 bg-red-100 rounded-full flex items-center justify-center mr-2">
-                            <svg class="w-3 h-3 lg:w-4 lg:h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.664-.833-2.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
-                            </svg>
+                <div class="hidden 2xl:block relative overflow-hidden bg-gradient-to-br from-red-50 to-rose-50 p-6 rounded-2xl border-2 border-red-200 hover:shadow-xl transition-all duration-300 group">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-red-200/30 rounded-full -mr-12 -mt-12"></div>
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-2xl">🚨</span>
+                            <h3 class="text-base font-bold text-gray-900">Emergencies</h3>
                         </div>
-                        Emergency Procedures
-                    </h3>
-                    <ul class="space-y-2 text-xs lg:text-sm text-gray-600">
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2">🚨</span>
-                            <span>Contact warden immediately for emergencies</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-orange-500 mr-2">📞</span>
-                            <span>Emergency contact: +91-XXXX-XXXX</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-yellow-500 mr-2">⚡</span>
-                            <span>Report back within 2 hours if delayed</span>
-                        </li>
-                    </ul>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-red-600 font-bold flex-shrink-0">☎️</span>
+                                <span class="text-gray-700">Contact warden ASAP</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-red-600 font-bold flex-shrink-0">📞</span>
+                                <span class="text-gray-700 text-xs">Emergency: +91-XXXX-XXXX</span>
+                            </li>
+                            <li class="flex items-start gap-2 bg-white/60 backdrop-blur rounded-xl p-2.5">
+                                <span class="text-red-600 font-bold flex-shrink-0">⚡</span>
+                                <span class="text-gray-700">Report if delayed 2+ hrs</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>

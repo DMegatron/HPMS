@@ -66,6 +66,18 @@ class DashboardController extends Controller
             ->whereIn('status', ['pending', 'approved'])
             ->where('to_datetime', '>=', now())
             ->get();
+        
+        // Check for pending or active leave passes
+        $hasPendingLeavePass = LeavePass::where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->exists();
+        
+        $hasActiveLeavePass = LeavePass::where('user_id', $user->id)
+            ->where('status', 'approved')
+            ->where('to_date', '>=', now()->toDateString())
+            ->first();
+        
+        $hasBlockingLeavePass = $hasPendingLeavePass || $hasActiveLeavePass;
             
         // Check if user has used their first free pass this week
         $weeklyGatePasses = GatePass::where('user_id', $user->id)
@@ -101,7 +113,10 @@ class DashboardController extends Controller
             'overlappingPasses',
             'weeklyGatePasses',
             'startOfWeek',
-            'endOfWeek'
+            'endOfWeek',
+            'hasBlockingLeavePass',
+            'hasPendingLeavePass',
+            'hasActiveLeavePass'
         ));
     }
 }
