@@ -19,10 +19,10 @@
                     </div>
                     <div>
                         <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Your Gate Pass</h1>
-                        <p class="text-gray-600 text-sm mt-1">🎫 Show this at the security gate</p>
+                        <p class="text-gray-600 text-sm mt-1">Show this at the security gate</p>
                     </div>
                 </div>
-                <a href="{{ route('dashboard') }}" class="group flex items-center gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-6 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
+                <a href="{{ request()->get('from') === 'history' ? route('history') : route('dashboard') }}" class="group flex items-center gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-6 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
                     <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -59,7 +59,7 @@
                             <span class="px-4 py-2 text-xs font-bold rounded-full shadow-md
                                 @if($gatePass->pass_type === 'standard') bg-gradient-to-r from-green-400 to-emerald-500 text-white
                                 @else bg-gradient-to-r from-orange-400 to-amber-500 text-white @endif">
-                                ✨ {{ ucfirst($gatePass->pass_type) }} Pass
+                                {{ ucfirst($gatePass->pass_type) }} Pass
                             </span>
                             <span class="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-green-400 to-emerald-500 text-white shadow-md">
                                 ✓ Approved
@@ -115,7 +115,7 @@
                             @if($gatePass->user->hostel_room_no)
                                 <div class="flex justify-between items-center">
                                     <span class="text-gray-600 font-medium">Room</span>
-                                    <span class="font-bold text-gray-900">🏠 {{ $gatePass->user->hostel_room_no }}</span>
+                                    <span class="font-bold text-gray-900">{{ $gatePass->user->hostel_room_no }}</span>
                                 </div>
                             @endif
                         </div>
@@ -130,15 +130,15 @@
                         <div class="space-y-3 text-sm">
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Exit Time</span>
-                                <span class="font-bold text-gray-900">🚶 {{ $gatePass->from_datetime->format('M d, h:i A') }}</span>
+                                <span class="font-bold text-gray-900">{{ $gatePass->from_datetime->format('M d, h:i A') }}</span>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Return Time</span>
-                                <span class="font-bold text-gray-900">🏠 {{ $gatePass->to_datetime->format('M d, h:i A') }}</span>
+                                <span class="font-bold text-gray-900">{{ $gatePass->to_datetime->format('M d, h:i A') }}</span>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Duration</span>
-                                <span class="font-bold text-green-600">⌛ {{ $gatePass->from_datetime->diffForHumans($gatePass->to_datetime, true) }}</span>
+                                <span class="font-bold text-green-600">{{ $gatePass->from_datetime->diffForHumans($gatePass->to_datetime, true) }}</span>
                             </div>
                         </div>
                     </div>
@@ -194,8 +194,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-amber-900 mb-2">📢 Important Reminder</h4>
-                            <p class="text-xs text-amber-800 leading-relaxed">Show this QR code to security when leaving and returning. Please return before <strong>{{ $gatePass->to_datetime->format('h:i A') }}</strong> to avoid late penalties. Stay safe! 🙏</p>
+                            <h4 class="text-sm font-bold text-amber-900 mb-2">Important Reminder</h4>
+                            <p class="text-xs text-amber-800 leading-relaxed">Show this QR code to security when leaving and returning. Please return before <strong>{{ $gatePass->to_datetime->format('h:i A') }}</strong> to avoid late penalties. Stay safe!</p>
                         </div>
                     </div>
                 </div>

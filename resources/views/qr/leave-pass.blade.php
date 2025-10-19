@@ -19,10 +19,10 @@
                     </div>
                     <div>
                         <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Your Leave Pass</h1>
-                        <p class="text-gray-600 text-sm mt-1">📅 Extended absence authorization</p>
+                        <p class="text-gray-600 text-sm mt-1">Extended absence authorization</p>
                     </div>
                 </div>
-                <a href="{{ route('dashboard') }}" class="group flex items-center gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-6 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
+                <a href="{{ request()->get('from') === 'history' ? route('history') : route('dashboard') }}" class="group flex items-center gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 px-6 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-lg">
                     <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -57,7 +57,7 @@
                         <p class="font-mono font-bold text-lg text-gray-800">{{ $leavePass->qr_code }}</p>
                         <div class="flex flex-wrap justify-center gap-2">
                             <span class="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-purple-400 to-pink-500 text-white shadow-md">
-                                📅 Leave Pass
+                                Leave Pass
                             </span>
                             <span class="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-green-400 to-emerald-500 text-white shadow-md">
                                 ✓ Approved
@@ -80,8 +80,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-purple-900 mb-2">📌 Multi-Day Leave</h4>
-                            <p class="text-xs text-purple-800 leading-relaxed">This is an extended leave pass. Keep this QR code accessible throughout your leave period for verification. 🎒</p>
+                            <h4 class="text-sm font-bold text-purple-900 mb-2">Multi-Day Leave</h4>
+                            <p class="text-xs text-purple-800 leading-relaxed">This is an extended leave pass. Keep this QR code accessible throughout your leave period for verification.</p>
                         </div>
                     </div>
                 </div>
@@ -128,7 +128,7 @@
                             @if($leavePass->user->hostel_room_no)
                                 <div class="flex justify-between items-center">
                                     <span class="text-gray-600 font-medium">Room</span>
-                                    <span class="font-bold text-gray-900">🏠 {{ $leavePass->user->hostel_room_no }}</span>
+                                    <span class="font-bold text-gray-900">{{ $leavePass->user->hostel_room_no }}</span>
                                 </div>
                             @endif
                         </div>
@@ -143,15 +143,15 @@
                         <div class="space-y-3 text-sm">
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">From</span>
-                                <span class="font-bold text-gray-900">🚀 {{ \Carbon\Carbon::parse($leavePass->from_date)->format('M d, Y') }}</span>
+                                <span class="font-bold text-gray-900">{{ \Carbon\Carbon::parse($leavePass->from_date)->format('M d, Y') }}</span>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Until</span>
-                                <span class="font-bold text-gray-900">🏁 {{ \Carbon\Carbon::parse($leavePass->to_date)->format('M d, Y') }}</span>
+                                <span class="font-bold text-gray-900">{{ \Carbon\Carbon::parse($leavePass->to_date)->format('M d, Y') }}</span>
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Duration</span>
-                                <span class="font-bold text-pink-600">⏳ 
+                                <span class="font-bold text-pink-600">
                                     {{ \Carbon\Carbon::parse($leavePass->from_date)->diffInDays(\Carbon\Carbon::parse($leavePass->to_date)) + 1 }} 
                                     {{ \Carbon\Carbon::parse($leavePass->from_date)->diffInDays(\Carbon\Carbon::parse($leavePass->to_date)) == 0 ? 'day' : 'days' }}
                                 </span>
@@ -186,7 +186,7 @@
                         <div class="space-y-2 text-sm">
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600 font-medium">Contact</span>
-                                <span class="font-mono font-bold text-orange-600">☎️ {{ $leavePass->guardian_contact }}</span>
+                                <span class="font-mono font-bold text-orange-600">{{ $leavePass->guardian_contact }}</span>
                             </div>
                         </div>
                     </div>
@@ -252,8 +252,8 @@
                             </div>
                         </div>
                         <div>
-                            <h4 class="text-sm font-bold text-amber-900 mb-2">📢 Travel Safe!</h4>
-                            <p class="text-xs text-amber-800 leading-relaxed">Keep your emergency contact reachable throughout your leave. Return by <strong>{{ \Carbon\Carbon::parse($leavePass->to_date)->format('M d, Y') }}</strong>. Have a safe journey! 🙏✨</p>
+                            <h4 class="text-sm font-bold text-amber-900 mb-2">Travel Safe!</h4>
+                            <p class="text-xs text-amber-800 leading-relaxed">Keep your emergency contact reachable throughout your leave. Return by <strong>{{ \Carbon\Carbon::parse($leavePass->to_date)->format('M d, Y') }}</strong>. Have a safe journey!</p>
                         </div>
                     </div>
                 </div>

@@ -52,25 +52,45 @@ class GatePassController extends Controller
         
         $validated = $request->validate([
             'place' => 'required|string|max:255',
-            'exit_time' => 'required|date|after:now',
-            'entry_time' => 'required|date|after:exit_time',
+            'pass_date' => 'required|date|after_or_equal:today|before_or_equal:tomorrow',
+            'exit_time' => 'required|date_format:H:i',
+            'entry_time' => 'required|date_format:H:i|after:exit_time',
             'reason' => 'required|string|min:10',
         ]);
 
-        $exitTime = new \DateTime($validated['exit_time']);
-        $entryTime = new \DateTime($validated['entry_time']);
+        // Combine date and time into datetime strings
+        $exitDateTime = $validated['pass_date'] . ' ' . $validated['exit_time'];
+        $entryDateTime = $validated['pass_date'] . ' ' . $validated['entry_time'];
+        
+        $exitTime = new \DateTime($exitDateTime);
+        $entryTime = new \DateTime($entryDateTime);
+        
+        // Validate that exit time is not in the past if pass_date is today
+        if ($validated['pass_date'] === now()->toDateString() && $exitTime < now()) {
+            return redirect()->back()->withErrors([
+                'exit_time' => 'Exit time cannot be in the past.'
+            ])->withInput();
+        }
+        
+        // Validate that entry time is after exit time (on same day)
+        if ($entryTime <= $exitTime) {
+            return redirect()->back()->withErrors([
+                'entry_time' => 'Return time must be after exit time.'
+            ])->withInput();
+        }
         
         // Calculate duration in hours
-        $duration = $exitTime->diff($entryTime);
-        $durationHours = ($duration->days * 24) + $duration->h + ($duration->i / 60);
+        $interval = $exitTime->diff($entryTime);
+        $durationHours = $interval->h + ($interval->i / 60);
         
         // Determine if it's a weekend (Saturday or Sunday)
         $dayOfWeek = (int)$exitTime->format('N'); // 1=Monday, 7=Sunday
         $isWeekend = in_array($dayOfWeek, [6, 7]); // 6=Saturday, 7=Sunday
         
         // Determine pass type based on day and duration
-        // Weekend ≤4 hours: standard (warden only)
-        // Weekend >4 hours OR Weekday: special (guardian + warden)
+        // Weekday (any duration): special (guardian + warden)
+        // Weekend <=4 hours: standard (warden only)
+        // Weekend >4 hours: special (guardian + warden)
         if ($isWeekend && $durationHours <= 4) {
             $passType = 'standard'; // Warden approval only
         } else {
@@ -80,27 +100,27 @@ class GatePassController extends Controller
         // Check for overlapping passes (no stacking allowed)
         $overlappingPasses = GatePass::where('user_id', $user->id)
             ->whereIn('status', ['pending', 'approved'])
-            ->where(function($query) use ($exitTime, $entryTime) {
-                $query->whereBetween('from_datetime', [$exitTime, $entryTime])
-                      ->orWhereBetween('to_datetime', [$exitTime, $entryTime])
-                      ->orWhere(function($q) use ($exitTime, $entryTime) {
-                          $q->where('from_datetime', '<=', $exitTime)
-                            ->where('to_datetime', '>=', $entryTime);
+            ->where(function($query) use ($exitDateTime, $entryDateTime) {
+                $query->whereBetween('from_datetime', [$exitDateTime, $entryDateTime])
+                      ->orWhereBetween('to_datetime', [$exitDateTime, $entryDateTime])
+                      ->orWhere(function($q) use ($exitDateTime, $entryDateTime) {
+                          $q->where('from_datetime', '<=', $exitDateTime)
+                            ->where('to_datetime', '>=', $entryDateTime);
                       });
             })
             ->exists();
             
         if ($overlappingPasses) {
             return redirect()->back()->withErrors([
-                'exit_time' => 'You cannot have overlapping gate passes. Please choose different times that do not conflict with your existing passes.'
+                'pass_date' => 'You cannot have overlapping gate passes. Please choose different times that do not conflict with your existing passes.'
             ])->withInput();
         }
         
         GatePass::create([
             'user_id' => $user->id,
             'purpose' => $validated['place'] . ' - ' . $validated['reason'],
-            'from_datetime' => $validated['exit_time'],
-            'to_datetime' => $validated['entry_time'],
+            'from_datetime' => $exitDateTime,
+            'to_datetime' => $entryDateTime,
             'pass_type' => $passType,
             'status' => 'pending',
             'guardian_contact' => $user->guardian_contact_no,
