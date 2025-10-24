@@ -35,22 +35,47 @@
             <!-- QR Code Display -->
             <div class="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8">
                 <div class="text-center">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full mb-6">
-                        <span class="relative flex h-3 w-3">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
-                        </span>
-                        <span class="text-sm font-medium text-purple-900">Ready to Scan</span>
-                    </div>
-                    
-                    <div class="relative inline-block mb-6">
-                        <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
-                        <div class="relative bg-gradient-to-br from-white to-purple-50 p-6 rounded-3xl shadow-xl border-4 border-purple-500">
-                            <div class="w-64 h-64 flex items-center justify-center">
-                                {!! $leavePass->getQrCodeSvg() !!}
+                    @if($leavePass->is_expired)
+                        <!-- Expired Pass Message -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-gray-100 to-gray-200 rounded-full mb-6">
+                            <span class="relative flex h-3 w-3">
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-gray-500"></span>
+                            </span>
+                            <span class="text-sm font-medium text-gray-700">Pass Expired</span>
+                        </div>
+                        
+                        <div class="relative inline-block mb-6">
+                            <div class="relative bg-gradient-to-br from-gray-100 to-gray-200 p-6 rounded-3xl shadow-xl border-4 border-gray-400">
+                                <div class="w-64 h-64 flex items-center justify-center">
+                                    <div class="text-center">
+                                        <svg class="w-32 h-32 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                        <p class="text-gray-600 font-semibold">QR Code Not Available</p>
+                                        <p class="text-sm text-gray-500 mt-2">This pass has expired</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </div>
+                    @else
+                        <!-- Active Pass QR Code -->
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-100 to-pink-100 rounded-full mb-6">
+                            <span class="relative flex h-3 w-3">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+                            </span>
+                            <span class="text-sm font-medium text-purple-900">Ready to Scan</span>
+                        </div>
+                        
+                        <div class="relative inline-block mb-6">
+                            <div class="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
+                            <div class="relative bg-gradient-to-br from-white to-purple-50 p-6 rounded-3xl shadow-xl border-4 border-purple-500">
+                                <div class="w-64 h-64 flex items-center justify-center">
+                                    {!! $leavePass->getQrCodeSvg() !!}
+                                </div>
+                            </div>
+                        </div>
+                    @endif
                     
                     <div class="space-y-3 mb-6">
                         <p class="text-xs text-gray-500 uppercase tracking-wider">Pass ID</p>
@@ -87,15 +112,17 @@
                 </div>
 
                 <!-- Download Button -->
-                <div class="mt-8">
-                    <a href="{{ route('qr.leavepass.download', $leavePass->id) }}" 
-                       class="group w-full bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 hover:from-purple-600 hover:via-pink-600 hover:to-rose-600 text-white px-6 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center">
-                        <svg class="w-5 h-5 mr-2 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        Download QR Code
-                    </a>
-                </div>
+                @if(!$leavePass->is_expired)
+                    <div class="mt-8">
+                        <a href="{{ route('qr.leavepass.download', $leavePass->id) }}" 
+                           class="group w-full bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 hover:from-purple-600 hover:via-pink-600 hover:to-rose-600 text-white px-6 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2 group-hover:animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Download QR Code
+                        </a>
+                    </div>
+                @endif
             </div>
 
             <!-- Pass Details -->

@@ -1,9 +1,9 @@
 <footer class="bg-gradient-to-r from-gray-900 to-gray-800 text-white py-6 lg:py-8 mt-auto w-full">
     <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
         <!-- Main Footer Content -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-6">
+        <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-6">
             <!-- Brand Section -->
-            <div class="lg:col-span-2">
+            <div class="col-span-2 lg:col-span-2">
                 <div class="flex items-center mb-4">
                     <x-application-logo class="w-8 h-8 lg:w-10 lg:h-10 fill-current text-indigo-400" />
                     <div class="ml-3">
@@ -14,7 +14,7 @@
             </div>
             
             <!-- Quick Links -->
-            <div class="md:col-span-1">
+            <div class="col-span-1 md:col-span-1">
                 <h4 class="text-base lg:text-lg font-semibold mb-3 lg:mb-4">Quick Links</h4>
                 <ul class="space-y-2">
                     <li><a href="{{ url('/') }}" class="text-gray-400 hover:text-white text-sm transition-colors duration-200 flex items-center">
@@ -54,7 +54,7 @@
             </div>
             
             <!-- Support & Contact -->
-            <div class="md:col-span-1">
+            <div class="col-span-1 md:col-span-1">
                 <h4 class="text-base lg:text-lg font-semibold mb-3 lg:mb-4">Support</h4>
                 <ul class="space-y-2">
                     <li><a href="#" class="text-gray-400 hover:text-white text-sm transition-colors duration-200 flex items-center">

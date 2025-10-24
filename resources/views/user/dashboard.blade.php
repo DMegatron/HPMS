@@ -147,7 +147,7 @@
                 <div class="grid grid-cols-2 gap-3 mb-3 lg:hidden">
                     <!-- Gate Pass QR -->
                     @php
-                        $latestGatePass = auth()->user()->gatePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                        $latestGatePass = auth()->user()->gatePasses()->where('status', 'approved')->where('is_expired', false)->whereNotNull('qr_code')->latest()->first();
                     @endphp
                     @if($latestGatePass)
                         <a href="{{ route('qr.gatepass.show', $latestGatePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-50 rounded-xl border-2 border-cyan-200 p-3 active:scale-95 transition-all duration-300">
@@ -182,7 +182,7 @@
 
                     <!-- Leave Pass QR -->
                     @php
-                        $latestLeavePass = auth()->user()->leavePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                        $latestLeavePass = auth()->user()->leavePasses()->where('status', 'approved')->where('is_expired', false)->whereNotNull('qr_code')->latest()->first();
                     @endphp
                     @if($latestLeavePass)
                         <a href="{{ route('qr.leavepass.show', $latestLeavePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl border-2 border-violet-200 p-3 active:scale-95 transition-all duration-300">
@@ -304,7 +304,7 @@
                 <div class="hidden lg:contents">
                     <!-- Gate Pass QR -->
                     @php
-                        $latestGatePass = auth()->user()->gatePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                        $latestGatePass = auth()->user()->gatePasses()->where('status', 'approved')->where('is_expired', false)->whereNotNull('qr_code')->latest()->first();
                     @endphp
                     @if($latestGatePass)
                         <a href="{{ route('qr.gatepass.show', $latestGatePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-50 rounded-2xl border-2 border-cyan-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -339,7 +339,7 @@
 
                     <!-- Leave Pass QR -->
                     @php
-                        $latestLeavePass = auth()->user()->leavePasses()->where('status', 'approved')->whereNotNull('qr_code')->latest()->first();
+                        $latestLeavePass = auth()->user()->leavePasses()->where('status', 'approved')->where('is_expired', false)->whereNotNull('qr_code')->latest()->first();
                     @endphp
                     @if($latestLeavePass)
                         <a href="{{ route('qr.leavepass.show', $latestLeavePass->id) }}" class="group relative overflow-hidden bg-gradient-to-br from-violet-50 to-purple-50 rounded-2xl border-2 border-violet-200 p-4 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">

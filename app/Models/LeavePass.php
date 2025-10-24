@@ -31,13 +31,15 @@ class LeavePass extends Model
     ];
 
     protected $casts = [
-        'from_date' => 'date',
-        'to_date' => 'date',
+        'from_date' => 'datetime',
+        'to_date' => 'datetime',
         'actual_exit_time' => 'datetime',
+        'actual_entry_time' => 'datetime',
         'coordinator_approved' => 'boolean',
         'warden_approved' => 'boolean',
         'guardian_approved' => 'boolean',
         'is_expired' => 'boolean',
+        'is_overdue' => 'boolean',
     ];
 
     // Relationships

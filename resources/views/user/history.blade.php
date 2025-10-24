@@ -101,7 +101,7 @@
                                     </div>
                                     <p class="text-[10px] lg:text-xs text-gray-500">{{ $pass->created_at->format('M d, Y h:i A') }}</p>
                                 </div>
-                                @if($pass->status === 'approved' && $pass->qr_code)
+                                @if($pass->status === 'approved' && $pass->qr_code && !$pass->is_expired)
                                     <a href="{{ route('qr.gatepass.show', ['id' => $pass->id, 'from' => 'history']) }}" class="flex items-center gap-1 px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-[10px] lg:text-xs font-bold rounded-lg hover:shadow-lg transition-all duration-200">
                                         <svg class="w-3 h-3 lg:w-3.5 lg:h-3.5" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
@@ -230,7 +230,7 @@
                                     </div>
                                     <p class="text-[10px] lg:text-xs text-gray-500">{{ $pass->created_at->format('M d, Y h:i A') }}</p>
                                 </div>
-                                @if($pass->status === 'approved' && $pass->qr_code)
+                                @if($pass->status === 'approved' && $pass->qr_code && !$pass->is_expired)
                                     <a href="{{ route('qr.leavepass.show', ['id' => $pass->id, 'from' => 'history']) }}" class="flex items-center gap-1 px-2 lg:px-3 py-1 lg:py-1.5 bg-gradient-to-r from-purple-500 to-pink-600 text-white text-[10px] lg:text-xs font-bold rounded-lg hover:shadow-lg transition-all duration-200">
                                         <svg class="w-3 h-3 lg:w-3.5 lg:h-3.5" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>

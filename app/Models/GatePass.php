@@ -139,9 +139,13 @@ class GatePass extends Model
     protected static function booted()
     {
         static::saving(function ($gatePass) {
-            // Auto-expire if student checked in OR past entry time
+            // Auto-expire if:
+            // 1. Student has returned (actual_entry_time exists) regardless of time
+            // 2. Student hasn't gone out (no actual_exit_time) AND past entry time
             if ($gatePass->status === 'approved') {
-                if ($gatePass->actual_entry_time !== null || $gatePass->to_datetime < now()) {
+                if ($gatePass->actual_entry_time !== null) {
+                    $gatePass->is_expired = true;
+                } elseif ($gatePass->actual_exit_time === null && $gatePass->to_datetime < now()) {
                     $gatePass->is_expired = true;
                 }
             }
